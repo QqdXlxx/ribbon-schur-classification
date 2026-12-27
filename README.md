@@ -41,7 +41,7 @@ The second command checks the types of the main results and inspects the transit
 
 ## Build the blueprint
 
-Use a Git clone with its GitHub origin, Python 3.12 or later, Graphviz with development headers, a C toolchain, curl and TeX Live including XeLaTeX and latexmk. From the repository root, run
+Use a Git clone with its GitHub origin, Python 3.12 or later, Graphviz with development headers, a C toolchain, curl and TeX Live including XeLaTeX, latexmk and scalable Computer Modern fonts (CM-Super). From the repository root, run
 
 ```sh
 python3 -m venv .venv
