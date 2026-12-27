@@ -71,7 +71,7 @@ The interactive guide uses Patrick Massot’s [Lean Blueprint](https://github.co
 
 ## Use of generative AI
 
-OpenAI GPT-6.3
+OpenAI GPT-6.3 Astra
 
 ## Rights and distribution
 
