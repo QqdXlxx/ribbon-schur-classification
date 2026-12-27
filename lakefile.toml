@@ -1,0 +1,11 @@
+name = "tom41"
+version = "0.1.0"
+defaultTargets = ["Tom41"]
+
+[[lean_lib]]
+name = "Tom41"
+
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+rev = "3d425859e73fcfbef85b9638c2a91708ef4a22d4"

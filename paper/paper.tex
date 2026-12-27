@@ -1,0 +1,1447 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{booktabs,microtype,fancyhdr,xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,bookmarksnumbered=true,bookmarksdepth=2,pdftitle={Differences of ribbon Schur functions and the Durfee rank},pdfsubject={Research draft on ribbon Schur near-equalities},pdfauthor={}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.3em}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Differences of ribbon Schur functions and the Durfee rank}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+
+\newcounter{family}
+\newcommand{\familyrow}[1]{\refstepcounter{family}\label{#1}\thefamily}
+\newcounter{proofstep}[lemma]
+\newcommand{\proofstep}[2]{\par\refstepcounter{proofstep}\label{#1}\emph{Step~\theproofstep. #2.}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ini}{\operatorname{in}}
+\newcommand{\NSym}{\mathrm{NSym}}
+\newcommand{\Rib}{\mathbf R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\title{Differences of ribbon Schur functions\\and the Durfee rank}
+\author{\normalsize\itshape Research draft}
+\date{}
+\begin{document}
+
+\maketitle
+\phantomsection\label{start}
+\begin{abstract}
+When do two ribbon Schur functions differ by a single Schur function~$s_\nu$? We prove that the third part of~$\nu$ is at most two. For~$\nu_3=2$ and~$\nu_2\ge3$, we show that exactly six families of ordered pairs of ribbons occur, up to independent reversal. Together with the results of Tom, these theorems complete the classification conjectured by Tom. To prove the bound, we compare the lowest-degree terms of the ribbon difference with those of a determinant in the complete homogeneous symmetric functions. To prove that the six families exhaust the remaining cases, we recover the lengths of the end rows and columns and then determine how the intervening rows can be arranged.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+\section{Introduction}\label{sec:list}
+
+A ribbon is a connected skew diagram containing no~$2\times2$ square. Its row lengths, read from top to bottom, form a composition~$\alpha$ and determine the diagram up to translation. Write~$r_\alpha$ for its skew Schur function. Following Tom~\cite{Tom}, we call an identity
+\begin{equation*}
+ r_\alpha-r_\beta=s_\nu
+\end{equation*}
+a \emph{near-equality}. The two Schur expansions agree at every partition except~$\nu$, where the coefficient for~$\alpha$ exceeds that for~$\beta$ by one. Which diagrams can account for this single difference?
+
+Tom classified the pairs when~$\nu_3\le1$ and, by conjugation, when~$\nu_2\le2$~\cite[Theorem~3.1 and Corollary~3.2]{Tom}. He conjectured that the third part is at most two and proposed six further families for the remaining shapes~\cite[Conjecture~4.1]{Tom}. Missing parts of a partition are taken to be zero.
+
+\begin{theorem}\label{A}
+Let~$\alpha,\beta$ be compositions and~$\nu$ a partition. If~$r_\alpha-r_\beta=s_\nu$, then~$\nu_3\le2$.
+\end{theorem}
+
+Equivalently, the Durfee rank of~$\nu$, the side length of its largest square, is at most two. Thus the only shapes outside the two ranges treated by Tom have~$\nu_3=2$ and~$\nu_2\ge3$. Each has a unique expression
+\begin{equation*}
+ \nu=(A,B+1,2^C,1^d),\qquad A>B\ge2,\quad D>C\ge1,\quad d=D-C-1\,.
+\end{equation*}
+Here~$C$ counts the rows of length two and~$D$ is the leg length of the first diagonal cell. Exponents in a composition or partition denote repetition, with exponent zero denoting the empty string.
+
+\begin{theorem}\label{B}
+For~$\nu=(A,B+1,2^C,1^d)$ with the parameters above and compositions~$\alpha,\beta$ of~$|\nu|$, one has~$r_\alpha-r_\beta=s_\nu$ if and only if the ordered pair~$(\alpha,\beta)$ occurs in Table~\ref{tab:families} up to independent reversal and satisfies the conditions in that row.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{The six families for~$\nu_3=2$ and~$\nu_2\ge3$.}\label{tab:families}
+\small
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clll@{}}
+\toprule
+Family & $\alpha$ & $\beta$ & Conditions\\
+\midrule
+\familyrow{F1}&$(1^D,A,B,1^C)$&$(1^D,B,A,1^C)$&none\\
+\familyrow{F2}&$(B,1^{C-1},2,1^{D-1},A)$&$(B,1^{D-1},2,1^{C-1},A)$&none\\
+\familyrow{F3}&$(1^C,A,B,1^{C-1},2,1^d)$&$(1^C,B,A,1^{C-1},2,1^d)$&none\\
+\familyrow{F4}&$(A-B,B,1^{C-1},2,1^{D-1},B)$&$(A-B,B,1^{D-1},2,1^{C-1},B)$&none\\
+\familyrow{F5}&$(2,A,1,2,1)$&$(2,1,2,A,1)$&$B=3,\ C=1,\ D=2$\\
+\familyrow{F6}&$(2,3,1^{d+2},2,1)$&$(2,1^{d+2},2,3,1)$&$A=3,\ B=C=2$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The order of the two compositions matters. Reversing a ribbon preserves its Schur function, whereas exchanging the two ribbons changes the sign. The parameters~$(a,b,c,d)$ in Tom's list correspond to~$(A,B+1,C,D-C-1)$ here. Together with Tom's two classifications, Theorems~\ref{A} and~\ref{B} prove his Conjecture~4.1.
+
+\paragraph{Why the lowest degree matters.}
+Regard the complete homogeneous symmetric functions~$h_i$ as independent variables of degree one. The cut word of a composition of~$N$ has a one at each proper partial sum and a zero at every other position from~$1$ to~$N-1$. For a ribbon the terms of degree~$j$ record the ways of merging adjacent rows into~$j$ parts. For a straight shape, Giambelli's formula gives a determinant in the lowest degree, whose size is the Durfee rank. Thus a counterexample to Theorem~\ref{A} would give a ribbon difference whose first nonzero part is a determinant of size at least three.
+
+In degree three the signs of the differences between labelled coarsening counts are incompatible with the signs in a determinant of order three. When the cubic coefficients vanish, the difference between the bits at opposite positions agrees, away from a subgroup, with a periodic function. We change generators and count ordered prefixes before the first part whose size is not divisible by the least period. A matrix rank calculation then shows that this period divides every index in the determinant. Dividing the indices and sampling both cut words at multiples of the period gives a smaller counterexample.
+
+\paragraph{How the ribbons are recovered.}
+For Theorem~\ref{B} we compare an arbitrary solution with the pair in Family~\ref{F2}. A two-dimensional matrix evaluation counts intervals in a cut word according to their numbers of zeros and ones. From it we recover the unordered pairs of end row and end column lengths. When the end letters differ, we trace two lattice paths until we can recover the intervening runs. When the end letters agree, we locate two runs of cuts up to reflection. A second evaluation then bounds the number of cuts outside them by one.
+
+\paragraph{Organization.}
+Section~\ref{first} gives the product and coarsening formulas used in both proofs. Sections~\ref{sec:upper} and~\ref{sec:path} restrict the initial form, and Section~\ref{sec:rank} proves Theorem~\ref{A} by descent. The proof of Theorem~\ref{B} can be read directly after Section~\ref{first}. Sections~\ref{sec:tools} and~\ref{sec:transfer} establish the six identities and the common end data. Sections~\ref{mx:section} and~\ref{sec:depth} treat distinct ends. Sections~\ref{orient} and~\ref{sec:center} treat equal ends and complete the classification.
+
+\paragraph{Conventions and notation.}
+We work in~$\mathbb Z[h_1,h_2,\ldots]$, with~$h_0=e_0=1$ and~$h_i=e_i=0$ for~$i<0$. We write~$e_i$ for the elementary symmetric function, $h_\lambda=\prod_j h_{\lambda_j}$, and~$[M]F$ for the coefficient of a monomial~$M$ in~$F$. For a partition~$\lambda$, its conjugate is~$\lambda'$ and its number of positive parts is~$\ell(\lambda)$. All compositions have positive parts.
+
+\section{Ordered coarsenings of a ribbon}\label{first}
+
+A coarsening of a composition is obtained by adding adjacent parts. We shall often need to know the order in which the resulting parts occur, even when we are computing the coefficient of a commutative monomial.
+
+\paragraph{The ribbon product.}\label{S1}
+For a composition~$\alpha$ of~$N$, its \emph{cut word}~$w=w_1\cdots w_{N-1}$ has~$w_i=1$ at the proper partial sums of~$\alpha$ and~$w_i=0$ elsewhere. We call~$N$ the weight of~$w$. We use either~$w$ or~$\alpha$ as a subscript. In particular, the empty word represents the composition~$(1)$. Write~$w'$ for the reversal of~$w$ and~$|w|_i$ for the number of occurrences of~$i$.
+
+In the free associative algebra~$\NSym=\mathbb Z\langle S_1,S_2,\ldots\rangle$, write~$\Rib_\alpha$ for the ribbon basis element. Under abelianization~$\pi$, we have~$\pi(S_i)=h_i$ and~$\pi(\Rib_\alpha)=r_\alpha$. For compositions~$P,Q$, let~$P\cdot Q$ denote concatenation and let~$P\odot Q$ denote concatenation followed by addition of the two parts at the join. By~\cite[Proposition~3.13]{GK},
+\begin{equation}\label{prod}
+ \Rib_P\Rib_Q=\Rib_{P\cdot Q}+\Rib_{P\odot Q}\,.
+\end{equation}
+The two cut words are obtained by inserting a single letter, respectively~$1$ and~$0$, between the words for~$P$ and~$Q$.
+
+\paragraph{Signs and reversal.}\label{S2}
+By iterating~\eqref{prod} with single rows, we obtain each subset of the original cuts once. M\"obius inversion on this Boolean lattice gives
+\begin{equation}\label{eq:chi}
+ \cX_w:=(-1)^{|w|_1}\Rib_w
+ =\sum_{J\subseteq\{i:w_i=1\}}(-1)^{|J|}
+ S_{s_1-s_0}\cdots S_{s_{|J|+1}-s_{|J|}}\,,
+\end{equation}
+where~$0=s_0<s_1<\cdots<s_{|J|+1}=N$ and the interior positions form~$J$. Set~$\chi_w=\pi(\cX_w)=(-1)^{|w|_1}r_w$. For instance, the word for~$(2,1,3)$ is~$01100$, so
+\begin{equation*}
+ \cX_{01100}=S_6-S_2S_4-S_3S_3+S_2S_1S_3\,.
+\end{equation*}
+Each generator~$S_i$ or~$h_i$ has weight~$i$ and ordinary degree one. Thus in~\eqref{eq:chi} the ordinary degree counts the parts retained after coarsening.
+
+Reversing the word reverses the factors in each summand. It follows that~$\chi_{w'}=\chi_w$ and~$r_{w'}=r_w$. Before abelianization, for example, we have~$\Rib_{(1,2)}-\Rib_{(2,1)}=S_1S_2-S_2S_1\ne0$. We keep the products ordered in~$\NSym$ and compare the ribbons modulo~$\ker\pi$, the two-sided ideal generated by the commutators~$[S_i,S_j]$.
+
+\section{The lowest degree and the cubic coefficients}\label{sec:upper}
+
+The Durfee rank can be read from the lowest ordinary degree in the complete homogeneous basis. For two ribbons, the first three degrees also tell us how the cuts of one word can differ from those of the other. We first compare these two descriptions in degree three.
+
+\paragraph{The determinant to be excluded.}\label{A1}
+For cut words~$c,f$ of weight~$N$ with~$\Delta=\chi_f-\chi_c\ne0$, write~$P_D=\ini\Delta$ for its homogeneous component of least ordinary degree~$D$. In the proof of Theorem~\ref{A}, the letters~$D,d$ are local to Sections~\ref{sec:upper} to~\ref{sec:rank}. We shall exclude the identity
+\begin{equation}\label{goal}
+ P_D=\pm\det(h_{L_{ij}})_{i,j=1}^D,\qquad L_{ij}=u_i+v_j+1,\qquad D\ge3\,,
+\end{equation}
+for arbitrary strictly increasing sequences~$u_1<\cdots<u_D$ and~$v_1<\cdots<v_D$ of nonnegative integers. Every square minor of this matrix is nonzero. Indeed, under~$h_k=t^{k^2}$, the part of the exponent that depends on the pairing is~$2\sum_i u_i v_{\sigma(i)}$. By strict rearrangement the increasing pairing gives the unique largest exponent. In particular, in~\eqref{goal} we have~$\sum_i(u_i+v_i+1)=N$.
+
+Suppose that~$r_\alpha-r_\beta=s_\nu$ and~$\nu_3\ge3$. The three functions have the same weight by homogeneity and nonvanishing. Let~$f,c$ be the cut words of~$\alpha,\beta$, respectively. Let~$D$ be the Durfee rank of~$\nu$ and take~$u_i,v_i$ to be its Frobenius arm and leg lengths, each in increasing order. The hook expansion
+\begin{equation*}
+ s_{(u+1,1^v)}=\sum_{j=0}^v(-1)^j h_{u+1+j}e_{v-j}
+\end{equation*}
+has linear part~$(-1)^v h_{u+v+1}$. In Giambelli's formula we reverse both rows and columns to put the coordinates in increasing order. Taking the linear part of every entry gives the nonzero initial form~$(-1)^{\sum_jv_j}\det(h_{L_{ij}})$. In particular~$[h_N]s_\nu=0$. Since~$[h_N]\chi_w=1$ for every word of weight~$N$, the two cut counts have the same parity. Thus~$\Delta=\pm s_\nu$ and we obtain~\eqref{goal}.
+
+\subsection{Two and three labelled parts}
+
+For~$D\ge3$ we may equate the quadratic coefficients in the two coarsening expansions. We use the resulting symmetry to factor every cubic coefficient, as in the labelled counts of Shields~\cite[\S2]{Pinned}.
+
+\paragraph{The two odd functions.}\label{A2}
+Index positions by~$\mathbb Z/N\mathbb Z$ and put~$c_0=f_0=0$. By~\eqref{eq:chi},
+\begin{equation*}
+ c_i+c_{-i}=f_i+f_{-i}\,.
+\end{equation*}
+At~$i=N/2$ the single possible cut gives~$c_i=f_i$ directly. At each pair of opposite positions the bits either stay in place or exchange places. Hence
+\begin{equation*}
+ A_i=c_i-f_i,\qquad B_i=c_i-f_{-i}
+\end{equation*}
+are odd functions with disjoint supports and values in~$\{0,1,-1\}$. Each is nonzero, since otherwise~$c=f$ or~$c=f'$.
+
+Let~$x_1,x_2,x_3>0$ have sum~$N$, and put~$\mu=\prod_t m_t!$, where~$m_t$ counts the occurrences of~$t$. Choosing the first and last labels determines the two cuts. Thus
+\begin{equation}\label{upper:triple}
+\begin{aligned}
+ \mu[h_{x_1}h_{x_2}h_{x_3}]\Delta
+ &=\sum_{i\ne j}(f_{x_i}f_{-x_j}-c_{x_i}c_{-x_j})\\
+ &=\sum_{i\ne j}A_{x_i}B_{x_j}
+ =\left(\sum_i A_{x_i}\right)\left(\sum_j B_{x_j}\right).
+\end{aligned}
+\end{equation}
+For the second equality, put~$s_i=c_i+c_{-i}$, substitute~$2c_i=s_i+A_i+B_i$ and~$2f_i=s_i-A_i+B_i$, and pair the orders~$(i,j)$ and~$(j,i)$. For the last equality use~$A_iB_i=0$.
+
+\subsection{Signs in a determinant of order three}
+
+If~$D=3$, we can compare the signs in~\eqref{upper:triple} with all six permutation signs. A transversal consists of one cell in each row and each column.
+
+\begin{lemma}\label{A3}
+Equation~\eqref{goal} is impossible for~$D=3$.
+\end{lemma}
+\begin{proof}
+Suppose~\eqref{goal} holds. Give cell~$(i,j)$ colour~$A$ and sign~$A_{L_{ij}}$ if this value is nonzero. Do the same for~$B$, leaving all other cells blank. Any two permutations of opposite signs differ by one transposition. After removing their common cell, we have the two diagonals of a square submatrix of order two. Only one diagonal contains its largest index. Thus opposite signs cannot cancel in the determinant.
+
+Every transversal therefore contributes to a nonzero coefficient. By~\eqref{upper:triple} it meets both colours. Two occurrences of one colour must have the same sign, and the sign of the coefficient is the product of the two colour signs. Deleting either colour destroys all perfect matchings. By Hall's theorem some~$k$ rows then meet at most~$k-1$ columns, so the deleted colour fills a~$k\times(4-k)$ rectangle. Two~$2\times2$ rectangles in this array intersect. After exchanging colours and transposing if necessary, we may assume that~$A$ fills a row. Then~$B$ cannot fill a column.
+
+If~$B$ fills another row, fix the column chosen in the~$A$ row. The two completions have opposite signs. The two available signs in the~$B$ row must therefore be opposite, even if the third row repeats a colour. Varying the fixed column would give three pairwise opposite signs.
+
+In the remaining case~$B$ fills a~$2\times2$ rectangle. Choose its northwest and southeast cells and complete the transversal in the~$A$ row. The two~$B$ indices are strictly ordered and the~$A$ index differs from both. Hence~$\mu=1$ and~\eqref{upper:triple} gives absolute coefficient two. Yet the unique~$A$ index specifies the cell in the~$A$ row, and the other completion gives a different monomial. The absolute coefficient in the determinant is one, a contradiction.
+\end{proof}
+
+\subsection{A period from vanishing cubics}
+
+For~$D\ge4$ the cubic coefficients vanish. We first recall the group-theoretic fact that allows us to orient the two words. We give the argument in terms of nested sets of neighbours, following Shields~\cite[Lemma~2.1 and Proposition~2.2]{Pinned}.
+
+\begin{lemma}\label{A4}
+Let~$P,Q$ be nonempty subsets of a finite abelian group~$G$. Suppose that~$P,-P,Q,-Q$ are pairwise disjoint, avoid zero, and satisfy
+\begin{equation*}
+ \eps P+\eta Q\subseteq\eps P\cup\eta Q\qquad(\eps,\eta\in\{1,-1\})\,.
+\end{equation*}
+Then at least one of~$P,Q$ generates a proper subgroup of~$G$.
+\end{lemma}
+\begin{proof}
+Take a counterexample of least order. We have~$(P+P)\cap Q=\varnothing$, since~$p+p'=q$ would give~$p'=q-p\in Q\cup(-P)$. Likewise~$(Q+Q)\cap P=\varnothing$.
+
+For~$p\in P$ let~$U_p=\{q\in Q:p+q\in P\}$. These sets are nested. Otherwise we could choose~$p_i,q_i$ with~$p_i+q_i\in P$ and~$p_i+q_j\in Q$ for~$i\ne j$, where~$i,j\in\{1,2\}$. The sum of all four elements belongs to~$(P+P)\cap(Q+Q)$, hence to neither~$P$ nor~$Q$. But~$p_1+q_1+q_2$ belongs to~$(P\cup Q)\cap(Q+Q)\subseteq Q$. Adding~$p_2$ gives a contradiction.
+
+If the smallest~$U_p$ is empty, then~$p+Q=Q$. Otherwise any~$q$ in that smallest set satisfies~$P+q=P$. By symmetry assume the latter. The stabilizer~$H=\{x:P+x=P\}$ is nontrivial and proper since~$0\notin P$. For~$y\in Q\setminus H$, choose~$p\in P$ with~$p+y\notin P$. The coset~$p+y+H$ lies in~$P+Q$ and misses~$P$, so it lies in~$Q$. Subtracting~$p$ gives~$y+H\subseteq Q\cup(-P)$. Since~$-P$ is a union of cosets and misses~$y$, we get~$y+H\subseteq Q$.
+
+Thus~$P,Q\setminus H$ and their negatives are unions of nonzero cosets. Their images in~$G/H$ are pairwise disjoint. No signed mixed sum can lie in~$H$, since the sum of the two full cosets would then contain zero. Both images generate the nontrivial quotient and satisfy the same inclusions, contrary to minimality.
+\end{proof}
+
+We now apply Lemma~\ref{A4} inside the subgroup generated by the two supports. The period we need describes the asymmetry of the common cuts, even when the cuts themselves are not periodic.
+
+\begin{lemma}\label{A5}
+If~$D\ge4$, we can reverse~$f$ if necessary so that there exist integers~$d\mid p\mid N$ with~$d\ge3$, $N/p\ge3$ and a nonzero odd function~$\gamma$ of least period~$d$ with the following property. At each position~$i$ not divisible by~$p$ we have~$c_i=f_i$ and~$c_i-c_{N-i}=\gamma_i$. Here~$p=\gcd(N,\supp A)$ in the chosen orientation.
+\end{lemma}
+\begin{proof}
+If~$A_x B_y\ne0$, none of~$x,y,-x-y$ is zero. Their positive representatives sum to~$N$ or~$2N$. In the latter case we negate all three residues. By oddness and disjointness, the vanishing of~\eqref{upper:triple} gives
+\begin{equation}\label{upper:inherit}
+ A_xB_y=A_xB_{x+y}+A_{x+y}B_y\,.
+\end{equation}
+Exactly one summand is nonzero. Hence~$A_{x+y}=A_x$ or~$B_{x+y}=B_y$.
+
+For~$P=\{i:A_i=1\}$ and~$Q=\{i:B_i=1\}$ these alternatives give all four inclusions in Lemma~\ref{A4}. Reversing~$f$ exchanges~$A,B$ without changing~$\Delta$, so we may assume that~$\supp A$ generates~$p\mathbb Z/N\mathbb Z$ and~$\supp B$ is not contained in this subgroup. Since~$A$ is odd and nonzero, its support contains a pair of distinct opposite residues and~$N/p\ge3$.
+
+Outside the multiples of~$p$, translation by any~$x\in\supp A$ preserves every nonzero value of~$B$ by~\eqref{upper:inherit}. So does the inverse translation, and hence zero values are preserved as well. These translations generate translation by~$p$. Extend~$(0,B_1,\ldots,B_{p-1})$ periodically and call the result~$\gamma$. It is odd and nonzero, so its least period~$d$ divides~$p$ and is at least three. Since~$p\nmid i$ implies~$A_i=A_{N-i}=0$, we conclude that
+\begin{equation}\label{profile}
+ c_i=f_i,\qquad c_i-c_{N-i}=\gamma_i\qquad(p\nmid i)\,.
+\end{equation}
+\end{proof}
+
+\section{A change of generators and the first nonzero terms}\label{sec:path}
+
+Assume~$D\ge4$ and choose~$p,d,\gamma$ as in Lemma~\ref{A5}. Call the multiples of~$d$ the grid. We want to bound the number of factors of~$P_D$ whose indices lie off the grid. The difficulty is that several orders of the same parts may give the same monomial. We keep the parts in order until we can determine their signs. The use of prefixes here is motivated by the boundary series and operators in~\cite[\S2]{SM} and~\cite[\S\S3, 4]{Op}.
+
+Put~$m=N/d$ and~$g=p/d$, so~$m\ge3g$. Write~$C_i=c_{di}$ and~$F_i=f_{di}$ for~$1\le i<m$. For~$1\le v<d$ the column~$y^{(v)}=(c_{v+dj})_{0\le j<m}$ is common to the two words. By~\eqref{profile}, if~$\gamma_v\ne0$, the columns at~$v,d-v$ are constant and complementary. We call these residues active. If~$\gamma_v=0$, the two columns are reversals of one another, and we call the residues neutral.
+
+\subsection{A coefficient for each ordered composition}
+
+For~$1\le n\le N$ let~$X_n=\cX_{c_1\cdots c_{n-1}}$ and~$Y_n=\cX_{f_1\cdots f_{n-1}}$. The advantage of using~$X_n$ as generators is that each join in a word for~$Y_N$ can be treated independently.
+
+\begin{lemma}\label{A6}
+The elements~$X_1,\ldots,X_N$ freely generate~$\mathbb Z\langle S_1,\ldots,S_N\rangle$. For each composition~$(a_1,\ldots,a_\ell)$ of~$N$,
+\begin{equation}\label{eq:nsjunction}
+ [X_{a_1}\cdots X_{a_\ell}]Y_N
+ =\prod_{j<\ell}(c_{a_j}-f_{a_1+\cdots+a_j})\,.
+\end{equation}
+In the commutative coordinates~$x_i=\pi(X_i)$ the initial form of~$\Delta$ is~$P_D$ with~$h_i$ replaced by~$x_i$.
+\end{lemma}
+\begin{proof}
+Group the terms of~\eqref{eq:chi} by their last retained cut. This gives a triangular change of generators and, by successive substitution, its inverse
+\begin{align*}
+ X_n&=S_n-\sum_{i=1}^{n-1}c_i X_iS_{n-i}\,,\\
+ S_n&=\sum_{\ell=1}^n\ \sum_{\substack{a_1+\cdots+a_\ell=n\\a_i>0}}
+ \left(\prod_{j<\ell}c_{a_j}\right)X_{a_1}\cdots X_{a_\ell}\,.
+\end{align*}
+In the expansion of~$Y_N$ a join after~$a_j$ either comes from an original cut, of weight~$-f_{a_1+\cdots+a_j}$, or is inserted inside an~$S$ factor, of weight~$c_{a_j}$. The choices specify both the original blocks and their expansions uniquely. Multiplication gives~\eqref{eq:nsjunction}.
+
+Subtracting~$X_N$ deletes just the word of length one. The image of~$Y_N-X_N$ is~$\Delta$, and~$x_i-h_i$ has only terms of degree at least two. The same holds for the inverse change, proving the assertion about the initial form.
+\end{proof}
+
+Throughout the rest of this section we expand~$\Delta$ in the~$x_i$. Only for the lowest homogeneous component do we pass back to the~$h_i$ by simply renaming the variables.
+
+\subsection{Paths before the first step off the grid}
+
+Consider the directed graph on~$0,\ldots,m-1$ with an edge~$i\to i+a$ if~$a>0$, $i+a<m$ and~$C_a\ne F_{i+a}$. Give this edge weight~$(C_a-F_{i+a})x_{da}$. Let~$T_k$ be the sum of the products of edge weights over all paths from~$0$ to~$k$, including the empty path of weight one at~$0$.
+
+Let~$q\mid m$ be the least common cyclic period of the columns~$y^{(v)}$. Let~$r$ be the least number of steps from~$0$ to any~$k$ with~$q\nmid k$, or~$\infty$ if no such vertex is reachable. For~$d\nmid a$ and~$0<a<N-dk$, put~$\delta_a(k)=c_{a+dk}-c_a$.
+
+\begin{lemma}\label{A7}
+The least degree in~$T_k$ is the length of a shortest path to~$k$, with both quantities infinite if~$k$ is unreachable. Every monomial of~$\Delta$ in the~$x_i$ containing an off-grid factor contains at least~$r$ grid factors.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:nsjunction}, paths to~$k$ record prefixes consisting of grid steps of total weight~$dk$. A nonzero edge has sign~$2C_a-1$, depending only on its length. Hence paths with the same multiset of steps have the same sign and their shortest terms cannot cancel. This sign argument applies to prefixes. The last step of a full word carries no sign.
+
+Suppose a word with nonzero coefficient first leaves the grid by a step~$a$ after such a prefix. Since~$d\mid N$, this cannot be its last step. Its factor in~\eqref{eq:nsjunction} is~$c_a-f_{a+dk}=-\delta_a(k)$ by~\eqref{profile}. For~$q\mid k$ the factor would vanish. Thus the prefix has at least~$r$ steps. In particular, if~$r=\infty$, no word can leave the grid.
+\end{proof}
+
+A nonzero cyclic difference can be invisible on part of a column near its end. To exhibit a nonzero coefficient we need variation on the actual interval left after a shortest path.
+
+\begin{lemma}\label{A8}
+If~$r<\infty$, there are~$k,v$ such that~$T_k$ has least degree~$r$ and the sequence
+\begin{equation*}
+ \big(\delta_{v+dj}(k)\big)_{0\le j<m-k}
+\end{equation*}
+is nonconstant.
+\end{lemma}
+\begin{proof}
+The vertices reachable in one step form~$E=\{i:C_i\ne F_i\}$. By oddness of~$A$ and the choice of~$p$, the set~$E$ is closed under~$i\mapsto m-i$, avoids~$m/2$, and satisfies~$\gcd(m,E)=g$.
+
+\emph{Case 1.} Suppose~$r=1$. Take~$k,m-k\in E$ with~$q\nmid k$ and~$k<m/2$. If both displacements gave constant differences on every column~$y$, the bits~$y_0,y_k,y_{2k}$ would form an arithmetic progression. Thus the constant for~$k$ would be zero. The last~$k$ entries would then be a cyclic shift of the first~$k$, so the differences for~$m-k$ would sum to zero and hence vanish. This would make~$k$ a common cyclic period.
+
+\emph{Case 2.} Suppose~$r>1$. Then~$q$ divides every element of~$E$, so~$q\mid g$. If a shortest path ends at~$k\le m-q$ with~$q\nmid k$, some column has a nonzero difference among its first~$q$ differences. Their sum is zero by periodicity. It remains to exclude the possibility that every such shortest path ends beyond~$m-q$.
+
+Assume this possibility. A vertex~$i$ reachable in fewer than~$r$ steps satisfies~$q\mid i$. For~$0<b<m-i$ with~$q\nmid b$, neither~$b$ nor~$b+i$ is divisible by~$g$. By~\eqref{profile} and~$\gamma_{db}=0$,
+\begin{equation*}
+ C_b=F_b=C_{m-b}=F_{m-b}\,,
+\end{equation*}
+and the same holds for~$b+i$. If~$C_b\ne C_{i+b}$, both edges~$i\to i+b$ and~$i\to m-b$ exist. Both endpoints must exceed~$m-q$. Thus~$b<q$ and~$i>m-2q$, so~$i=m-q$. Consequently every~$i<m-q$ reachable in fewer than~$r$ steps satisfies
+\begin{equation}\label{eq:nspreserve}
+ C_b=C_{b+i}\qquad(q\nmid b,\ 0<b<m-i)\,.
+\end{equation}
+
+On positions not divisible by~$q$, the value of~$C_b$ now depends only on~$b\bmod g$. Indeed, if~$m-q\notin E$, both~$e$ and~$m-e$ satisfy~\eqref{eq:nspreserve} for each~$e\in E$. When~$b+e>m$, apply the latter displacement to~$b+e-m$. These cyclic translations generate~$g\mathbb Z/m\mathbb Z$. If~$m-q\in E$, then~$q\in E$ and~$g=q$. The single displacement~$q<m-q$ suffices in this case.
+
+On a shortest path to a nonmultiple of~$q$ the penultimate vertex must be~$i=m-q$, with last step~$0<b<q$ satisfying~$C_b\ne C_{b+i}$. Thus~$q<g$. Write the preceding edge as~$t\to i$ and put~$u=i-t$. If~$g\mid u$, then~\eqref{eq:nspreserve} at~$t$ and the dependence on residues modulo~$g$ give~$C_b=C_{b+t}=C_{b+i}$. Hence~$g\nmid u$, and also~$g\nmid i$. We obtain
+\begin{equation*}
+ C_q=F_i\ne C_u=F_{m-u}\,.
+\end{equation*}
+Since~$q\mid u$, we have~$u>q$. There is another edge~$t\to m-u=t+q<i$, so~\eqref{eq:nspreserve} holds at both~$t$ and~$t+q$. Starting at~$b$, add~$t+q$ and subtract~$t$ successively, repeating the pair~$u/q$ times. Finally add~$t$. Every intermediate position is a nonmultiple of~$q$ and is at most~$b+i<m$. We conclude~$C_b=C_{b+i}$, a contradiction.
+\end{proof}
+
+\subsection{Two or three remaining factors}
+
+To compute the contributions of the final factors, suppose~$r<\infty$. Fix a grid monomial~$M$ of degree~$r$ and weight~$dk$, where~$1\le k<m$. Write~$\partial_a=\partial/\partial x_a$. By Lemma~\ref{A7}, a word contributing to~$M$ times off-grid factors uses up all of~$M$ before leaving the grid.
+
+\paragraph{Labelling the final steps.}\label{A9}
+For positive off-grid indices~$a,b,e$ with~$a+b+e=N-dk$ we have
+\begin{equation}\label{eq:nsthree}
+ [M]\partial_a\partial_b\partial_e\Delta
+ =-([M]T_k)\sum_{\mathrm{cyc}}\delta_a(k)(\gamma_b+\gamma_e)\,.
+\end{equation}
+Indeed, the order~$a,b,e$ contributes~$-\delta_a(k)(c_b-f_{N-e})$ after the prefix. Adding the order~$a,e,b$ replaces the second factor by~$\gamma_b+\gamma_e$ by~\eqref{profile}. Summing over the first label gives the formula. Differentiation counts all labellings of equal lengths, while~$[M]T_k$ already includes every possible prefix.
+
+With just two off-grid indices~$a+b=N-dk$, we obtain
+\begin{equation}\label{eq:two-off}
+ [M]\partial_a\partial_b\Delta=-([M]T_k)(\delta_a(k)+\delta_b(k))=0\,,
+\end{equation}
+since~$\delta_a(k)+\delta_b(k)=\gamma_{a+dk}-\gamma_a=0$. Writing~$L=m-k-1$, we also have the reflection identity
+\begin{equation}\label{eq:nsref}
+ \delta_{d-v+dj}(k)=-\delta_{v+d(L-j)}(k)\qquad(1\le v<d,\ 0\le j\le L)\,.
+\end{equation}
+
+The two-step cancellation explains why we have to consider three factors. With three steps we can vary one difference while keeping the other contributions fixed.
+
+\begin{proposition}\label{A10}
+Each monomial of~$P_D$ has at most three off-grid factors, counted with multiplicity. A monomial with three occurs if and only if~$r=D-3$. If none occurs, every factor of every monomial lies on the grid.
+\end{proposition}
+\begin{proof}
+If~$r=\infty$, the assertion follows from Lemma~\ref{A7}. For finite~$r$ choose~$k,v$ as in Lemma~\ref{A8} and a grid monomial~$M$ of degree~$r$ and weight~$dk$ with~$[M]T_k\ne0$. The residue~$v$ is neutral. There is an active~$u$ such that~$w=-u-v\bmod d$ satisfies~$\gamma_u+\gamma_w\ne0$. Otherwise~$\gamma_{u+v}=\gamma_u$ for every active~$u$. Translation by~$v$ would preserve every nonzero level set and its complement, contradicting the least period~$d$.
+
+Since~$-v$ is neutral, $w\ne0$. Choose positive representatives. Negating all residues if necessary, we may take~$u+v+w=d$, since~\eqref{eq:nsref} preserves nonconstancy under this change. In~\eqref{eq:nsthree} use
+\begin{equation*}
+ a=v+dj,\qquad b=w,\qquad e=u+d(L-j)\qquad(0\le j\le L)\,.
+\end{equation*}
+The column at~$u$ is constant, so the cyclic sum is~$(\gamma_u+\gamma_w)\delta_{v+dj}(k)+\gamma_u\delta_w(k)$. It varies with~$j$, hence is nonzero for some~$j$. We have found a term of degree~$r+3$ and thus~$D\le r+3$.
+
+If a monomial of~$P_D$ contains~$b>0$ off-grid factors, Lemma~\ref{A7} gives~$r<\infty$ and~$r+b\le D\le r+3$. The case~$b=1$ is impossible by weight. If~$r=D-3$, the construction gives a term with three such factors. Otherwise~$b=2$ would require~$r=D-2$, contrary to~\eqref{eq:two-off}.
+\end{proof}
+
+We need one further restriction when all triples have the same residues. Reflection then gives a family of zero coefficients.
+
+\begin{lemma}\label{A11}
+Suppose all monomials of~$P_D$ with exactly three off-grid factors have the same multiset~$T$ of nonzero residues modulo~$d$. Each such monomial has an off-grid index less than~$d$.
+\end{lemma}
+\begin{proof}
+The sum of the three residues is zero modulo~$d$, so~$T\ne-T$. Otherwise, after removing opposite pairs, an odd number of copies of~$d/2$ would remain, with nonzero sum modulo~$d$. Thus every triple with residues~$-T$ has zero coefficient in~$P_D$.
+
+Fix a monomial as in the statement. Its grid part~$M$ has degree~$r=D-3$ by Proposition~\ref{A10}. Use the notation~$k,L$ of~\eqref{eq:nsthree} and~\eqref{eq:nsref}. By~\eqref{eq:nsthree}, $[M]T_k\ne0$ and some residue is active. Write the three indices as~$u+di,v+dj,w+d\ell$ with~$u$ active and~$1\le u,v,w<d$. The cyclic sum in~\eqref{eq:nsthree} is~$U(j)+V(\ell)$, where
+\begin{equation*}
+ U(j)=(\gamma_u+\gamma_w)\delta_{v+dj}(k),\qquad
+ V(\ell)=(\gamma_u+\gamma_v)\delta_{w+d\ell}(k)\,.
+\end{equation*}
+Suppose~$i,j,\ell\ge1$. For~$\tau=(u+v+w)/d\in\{1,2\}$ we have~$i+j+\ell=L+1-\tau$, so~$L\ge3$. For the opposite residues the corresponding sum is~$L-2+\tau$, either~$L-1$ or~$L$. Thus whenever~$j',\ell'\ge0$ and~$j'+\ell'\le L-1$, a nonnegative~$i'$ completes the triple. By~\eqref{eq:nsref} and oddness of~$\gamma$, the vanishing for~$-T$ gives
+\begin{equation*}
+ U(L-j')+V(L-\ell')=0\,.
+\end{equation*}
+First put~$\ell'=0$, then~$j'=0$. The functions~$U,V$ are constant on~$\{1,\ldots,L\}$ with opposite values. This contradicts~$U(j)+V(\ell)\ne0$.
+\end{proof}
+
+\section{Partial degree, matrix rank and descent}\label{sec:rank}
+
+We return to the~$h_i$ by Lemma~\ref{A6}. To use the restrictions on~$P_D$ in a determinant, we must allow for cancellation between permutations. We measure the degree in a chosen set of variables by the rank of a matrix in which the other entries are zero.
+
+\subsection{Computing partial degrees}
+
+Write~$H=(h_{L_{ij}})$ with the indices of~\eqref{goal}. For a set~$I$ of positive integers, write~$\deg_I$ for total degree in the variables~$h_n$ with~$n\in I$. Let~$G=(g_{L_{ij}})$, where~$g_n=0$ for~$n\notin I$ and the other~$g_n$ are independent indeterminates. Repeated indices still give equal entries.
+
+\begin{lemma}\label{A12}
+Over the rational function field~$\mathbb C(g_n:n\in I)$ we have
+\begin{equation}\label{eq:rank}
+ \deg_I\det H=\operatorname{rank}G\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The degree in~$t$ of~$\det(H+tG)$ is~$\deg_I\det H$, since the leading coefficient is the part of highest~$I$-degree with~$h_n$ replaced by~$g_n$ for~$n\in I$. Expanding by columns gives the upper bound~$\rho=\operatorname{rank}G$.
+
+Factor~$G=UV^{\mathsf T}$ with~$U,V$ of column rank~$\rho$ and width~$\rho$. Introduce~$D-\rho$ indeterminates~$z_k$ and specialize~$h_n=\sum_k z_k^n$. Then
+\begin{equation*}
+ H+tG=[\,U\ \ (z_k^{u_i})\,]\operatorname{diag}(tI_\rho,I_{D-\rho})
+ [\,V\ \ (z_k^{v_j+1})\,]^{\mathsf T}\,.
+\end{equation*}
+As~$z$ varies, the vectors~$(z^{u_i})_i$ span the full space, since the powers have distinct exponents. We can therefore complete the columns of~$U$ to a basis with such vectors. The first square determinant is a nonzero polynomial, and the argument with~$v_j+1$ gives the same conclusion for the second. Their product is nonzero even with the same~$z_k$ on both sides. Thus the coefficient of~$t^\rho$ is nonzero.
+\end{proof}
+
+\subsection{Residues of the row and column parameters}
+
+Colour row~$i$ by~$u_i\bmod d$ and column~$j$ by~$-1-v_j\bmod d$. In~\eqref{eq:rank} with~$I=\{n:d\nmid n\}$, an entry of~$G$ vanishes exactly when its two colours agree.
+
+\begin{proposition}\label{A13}
+If~\eqref{goal} holds with~$D\ge4$, all rows and columns have the same colour. In particular, $d\mid L_{ij}$ for all~$i,j$.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{A10} and Lemma~\ref{A12}, $\operatorname{rank}G\le3$. Let~$n_a,m_a$ be the numbers of rows and columns of colour~$a$ and put~$M=\max_a(n_a+m_a)$. We first show that one colour occurs at least~$D$ times, then compute the rank from its multiplicity.
+
+\proofstep{step:colour}{A colour of multiplicity at least~$D$}
+Suppose~$M<D$. First assume that no colour occurs more than~$D-2$ times on either side. For a primitive~$d$th root of unity~$\zeta$ and an indeterminate~$T$, specialize~$g_n=(1-\zeta^n)(1+T^n)$. If row~$i$ of~$W(e)$ is~$(1,\zeta^{e_i},T^{e_i},(\zeta T)^{e_i})$, then
+\begin{equation*}
+ G=W(u)\operatorname{diag}(1,-1,1,-1)W(v+1)^{\mathsf T}\,.
+\end{equation*}
+Both matrices~$W$ have rank four. Indeed, on each side we may select four indices with no colour occurring more than twice. If two colours repeat, take two of each. If just one repeats, take two of that colour and two others. If none repeats, any four suffice.
+
+Order these four exponents increasingly and expand the minor along the last two columns. A pair contributes precisely when it and its complement each have two distinct colours. The largest possible exponent sum is attained uniquely. Use positions~$3,4$ if admissible. Otherwise positions~$3,4$ or~$1,2$ have the same colour, and~$2,4$ and their complement must both have distinct colours. The pair~$2,4$ has the unique second-largest sum. Thus the minor is nonzero. The displayed product has rank four, impossible under specialization.
+
+In the remaining case transpose if necessary so that~$D-1$ rows have one colour. No column has this colour since~$M<D$. In the original matrix over the rational function field, take nonzero left and right null vectors~$\xi,\eta$. Differentiate~$G\eta=0$ with respect to a free variable~$g_n$ and multiply on the left by~$\xi^{\mathsf T}$. We obtain
+\begin{equation*}
+ 0=\xi^{\mathsf T}\frac{\partial G}{\partial g_n}\eta
+ =[z^n]\,z\left(\sum_i\xi_i z^{u_i}\right)\left(\sum_j\eta_j z^{v_j}\right)\,.
+\end{equation*}
+Only powers of~$z^d$ occur in this product. Each extreme exponent comes from a unique pair. Thus the rows at both ends of~$\supp\xi$ have colours occurring among the columns. Both must be the unique exceptional row. By~$\xi^{\mathsf T}G=0$ that row vanishes, so every column shares its colour. This contradicts~$M<D$.
+
+\proofstep{step:exact-rank}{The exact rank}
+Choose~$a$ attaining~$M$ and put~$b=D-n_a$, $c=D-m_a$. Every nonzero entry uses an exceptional row or column, meaning one of colour different from~$a$. Hence the rank is at most~$j=b+c=2D-M$. Take all exceptional rows and columns, the largest~$c$ rows of colour~$a$ and the largest~$b$ columns of that colour. There are enough since~$M\ge D$. Order the rows with the exceptional ones first, the columns with the exceptional ones last. The submatrix is block upper triangular, with two full diagonal blocks of sizes~$b,c$. Both determinants are nonzero by the strict rearrangement argument following~\eqref{goal}, with empty determinant one. Thus the rank is~$j\le3$.
+
+\proofstep{step:exclude-three}{Exclusion of rank three}
+If~$j=3$, then~$M=2D-3>D$. A permutation with three off-grid entries must pair each exceptional position with one of colour~$a$. The three nonzero residues are determined by the exceptional colours. By Lemma~\ref{A11}, each such monomial surviving in the determinant has an off-grid index below~$d$. Therefore
+\begin{equation*}
+ \deg_{I'}\det H\le2,\qquad I'=\{n:d\nmid n,\ n\ge d\}\,.
+\end{equation*}
+But on each side the minor of Step~\ref{step:exact-rank} omitted the smallest~$M-D>0$ positions of colour~$a$. The selected parameters of this colour are at least~$d$, since distinct parameters of the same colour differ by a multiple of~$d$. Both diagonal blocks remain intact for~$I'$, so Lemma~\ref{A12} gives degree at least three.
+
+There are consequently no monomials with three off-grid factors. By Proposition~\ref{A10} every factor is on the grid. Applying~\eqref{eq:rank} once more gives~$j=0$.
+\end{proof}
+
+\subsection{Descent in the weight}
+
+We can now divide every index in the determinant by~$d$. To do the same to the two words, we retain the cuts on the grid and their order.
+
+\begin{proposition}\label{A14}
+For cut words~$c,f$ of equal weight with~$\chi_f\ne\chi_c$ and strictly increasing nonnegative integer sequences~$(u_i),(v_j)$, the initial form of~$\chi_f-\chi_c$ cannot satisfy~\eqref{goal} for any~$D\ge3$.
+\end{proposition}
+\begin{proof}
+Take a counterexample of least weight~$N$. Lemma~\ref{A3} gives~$D\ge4$. Choose the orientation and period of Lemma~\ref{A5}. By Proposition~\ref{A13} there is a common colour~$0\le t<d$, so
+\begin{equation*}
+ u_i=dU_i+t,\qquad v_j=dV_j+d-1-t,\qquad L_{ij}=d(U_i+V_j+1)\,.
+\end{equation*}
+Apply the Verschiebung homomorphism of the free algebra given by
+\begin{equation*}
+ \mathcal V_d(S_i)=
+ \begin{cases}S_{i/d}&d\mid i,\\0&d\nmid i.\end{cases}
+\end{equation*}
+In~\eqref{eq:chi} a term survives precisely when each retained cut is divisible by~$d$. The signs and the order of the factors are unchanged. Thus~$\mathcal V_d(\cX_f-\cX_c)=\cX_F-\cX_C$, for the words~$F,C$ of weight~$N/d$ defined in Section~\ref{sec:path}. After abelianization the surviving monomials retain their ordinary degree. Every term of the initial determinant survives, giving
+\begin{equation*}
+ \ini(\chi_F-\chi_C)=\pm\det(h_{U_i+V_j+1})_{i,j=1}^D\,.
+\end{equation*}
+The new sequences are strictly increasing and nonnegative, so this determinant is nonzero. Since~$N/d<N$, we contradict minimality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{A}]
+If~$\nu_3\ge3$, the initial form computed at the start of Section~\ref{sec:upper} satisfies~\eqref{goal}, contrary to Proposition~\ref{A14}.
+\end{proof}
+
+\section{Six ribbon identities}\label{sec:tools}
+
+We turn to Theorem~\ref{B}. From now on~$A,B,C,D$ are the parameters of~$\nu$ in the introduction, $d=D-C-1$ and~$N=A+B+C+D$. We verify the signs in Table~\ref{tab:families} first. Family~\ref{F2} then gives a fixed pair of words against which we can compare every solution.
+
+\paragraph{Two hooks and transposition.}\label{B1}
+The diagonal cells of~$\nu$ have arm lengths~$A-1,B-1$ and leg lengths~$D,C$. With~$H(p,j)=s_{(p,1^j)}$, Giambelli's formula reads
+\begin{equation}\label{eq:G}
+ s_\nu=H(A,D)H(B,C)-H(B,D)H(A,C)\,.
+\end{equation}
+Transposing the ribbon reverses and complements its cut word. The involution~$\omega$ on symmetric functions takes~$r_w$ to~$r_{\overline{w'}}$ and~$s_\nu$ to~$s_{\nu'}$ by~\cite[Theorem~2.10]{Tom}. The parameters of~$\nu'$ are~$(D+1,C+1,B-1,A-1)$.
+
+\paragraph{Cancellation at a join.}\label{B2}
+For Family~\ref{F1}, the two merged terms in~\eqref{prod} both have index~$(1^D,A+B,1^C)$. Hence in~$\NSym$,
+\begin{align*}
+ &\Rib_{(1^D,A)}\Rib_{(B,1^C)}-\Rib_{(1^D,B)}\Rib_{(A,1^C)}\\
+ &\qquad=\Rib_{(1^D,A,B,1^C)}-\Rib_{(1^D,B,A,1^C)}\,.
+\end{align*}
+After applying~$\pi$, reverse the first ribbon in each product. The left side becomes~\eqref{eq:G}.
+
+For Family~\ref{F3} put~$R_p=r_{(p,1^{C-1},2,1^d)}$. Joining~$(p,1^C)$ to~$(1^{D-C})$ gives~$R_p=H(p,C)e_{D-C}-H(p,D)$. Substituting in~\eqref{eq:G}, we obtain
+\begin{equation*}
+ s_\nu=H(A,C)R_B-H(B,C)R_A\,.
+\end{equation*}
+Again we reverse the first factor of each product and cancel the merged terms. This gives Family~\ref{F3}. Transposing Families~\ref{F1} and~\ref{F3} with the \hyperref[B1]{parameter substitution for conjugation} gives Families~\ref{F2} and~\ref{F4}, respectively, up to reversal.
+
+For Family~\ref{F5} put~$P=(2,A,1)$ and~$Q=(2,1)$. Here we use commutativity to cancel the two products~$r_Pr_Q$ and~$r_Qr_P$. By~\eqref{prod},
+\begin{align*}
+ r_{P\cdot Q}-r_{Q\cdot P}
+ &=r_{Q\odot P}-r_{P\odot Q}=r_{(2,3,A,1)}-r_{(2,A,3,1)}\\
+ &=r_{(1,A,3,2)}-r_{(1,3,A,2)}=s_{(A,4,2)}\,.
+\end{align*}
+The last equality follows from Family~\ref{F3} with~$B=3$, $C=1$, $D=2$. To obtain Family~\ref{F6} for a given~$d\ge0$, transpose Family~\ref{F5} with parameters~$(d+4,3,1,2)$. The new parameters are~$(3,2,2,d+3)$.
+
+\section{Recovering the ends of a ribbon}\label{sec:transfer}
+
+Suppose~$r_\alpha-r_\beta=s_\nu$. We first recover the multisets of row and column lengths. To distinguish the end rows within those multisets, we evaluate each ribbon by multiplying matrices along its cut word. In the resulting polynomial~$G_w$, the coefficient~$[z]G_w$ counts intervals by their numbers of zeros and ones.
+
+\subsection{Matrix evaluations}\label{sec:der}
+
+Although our matrices need not commute, the evaluations have scalar values. The following observation will also be used to count cuts outside the central runs.
+
+\begin{lemma}\label{B3a}
+Let~$M,T$ be square matrices of the same size over a commutative ring, with~$M+T=ab^{\mathsf T}$ for column vectors~$a,b$. Replace~$0,1$ in~$w$ by~$M,T$, respectively, and let~$W$ be the ordered product. The assignment
+\begin{equation}\label{rankone}
+ \Rib_w\longmapsto b^{\mathsf T}Wa
+\end{equation}
+extends to a unital homomorphism factoring through~$\pi$, with~$h_i\mapsto b^{\mathsf T}M^{i-1}a$.
+\end{lemma}
+\begin{proof}
+For products~$W,F$ we have~$(b^{\mathsf T}Wa)(b^{\mathsf T}Fa)=b^{\mathsf T}W(M+T)Fa$. The two summands correspond to the two joins in~\eqref{prod}. Assigning the unit the value one therefore defines a character. It vanishes on commutators, and the word for a single row of length~$i$ is~$0^{i-1}$.
+\end{proof}
+
+A scalar evaluation suffices to recover the number of rows. For their lengths we compare the terms of highest ordinary degree.
+
+\begin{lemma}\label{B3}
+The two ribbons have the same multiset of row lengths and the same multiset of column lengths. Their common number~$R$ of rows and number~$N+1-R$ of columns satisfy
+\begin{equation*}
+ R>D+1,\qquad N+1-R>A\,.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Take~$M=x$ and~$T=-y$ in Lemma~\ref{B3a}. The image of~$r_w$ is~$(x-y)x^{|w|_0}(-y)^{|w|_1}$, and that of~$H(p,j)$ is~$(x-y)x^{p-1}(-y)^j$. The two products in~\eqref{eq:G} have equal images. Comparing monomials gives the same number of cuts and hence the same~$R$.
+
+Set~$m=D+1=\ell(\nu)$. The degree~$m$ component of~$s_\nu$ contains at least three distinct terms,
+\begin{equation*}
+ h_\nu,\qquad -h_{A+1}h_Bh_2^C h_1^{D-C-1},\qquad
+ \pm h_{A+C+1}h_Bh_1^{D-1}\,.
+\end{equation*}
+In the Jacobi--Trudi determinant~$\det(h_{\nu_i-i+j})_{i,j=1}^m$, all chosen indices must be positive to reach degree~$m$. Reading upwards from the bottom, each row of length one must use its diagonal. For the first two terms this accounts for all factors~$h_1$, so each row of length two must also use its diagonal. The two choices in the first two rows give the stated signs. For the third term the largest index occurs only at the end of the first row of the remaining matrix. Reading upwards again, every other row must use its subdiagonal. This proves uniqueness in each case.
+
+By~\eqref{eq:chi}, each ribbon has a single top term in degree~$R$, the product of the~$h_i$ indexed by its row lengths. Hence~$R>m$, and those two top terms cancel. Applying the same argument after transposition proves the column assertions.
+\end{proof}
+
+\subsection{A polynomial for subsets of a word}\label{sec:G}
+
+A run is a maximal interval of equal letters. To recover the two end runs, we temporarily allow a subset of positions to have more than one component.
+
+\paragraph{Counting intervals.}\label{B4a}
+For~$S\subseteq\{1,\ldots,N-1\}$ let~$a_i(S)$ count the positions in~$S$ carrying the letter~$i$, and let~$c(S)$ count its maximal intervals of consecutive positions, with~$c(\varnothing)=0$. Define
+\begin{equation*}
+ G_w(X,Y,z)=\sum_S X^{a_0(S)}Y^{a_1(S)}z^{c(S)}\,.
+\end{equation*}
+The coefficient~$[z]G_w$ counts nonempty contiguous subwords by their numbers of zeros and ones, with multiplicity. To realize this polynomial by~\eqref{rankone}, take
+\begin{equation*}
+ L(t)=\begin{pmatrix}1&1\\tz&t\end{pmatrix},\quad
+ M=L(x),\quad T=-L(y),\quad
+ a=\begin{pmatrix}0\\x-y\end{pmatrix},\quad b=\begin{pmatrix}z\\1\end{pmatrix}\,.
+\end{equation*}
+Writing~$n_i=|w|_i$, the resulting character~$\phi$ satisfies
+\begin{equation}\label{Gchar}
+ \phi(\chi_w)=(x-y)x^{n_0}y^{n_1}G_w(x^{-1},y^{-1},z)\,.
+\end{equation}
+Indeed, select a position when the state immediately before it is~$1$. The initial vector and each transition from~$2$ to~$1$ contribute one~$z$ per component. Each step from state~$2$ contributes~$x$ or~$y$. The final state is~$2$, and the signs from~$T$ cancel those in~$\chi_w$.
+
+\paragraph{Comparison with the second family.}\label{B4}
+In Family~\ref{F2} let~$w^0$ denote the word of the negative ribbon and~$f^0$ that of the positive ribbon. Thus
+\begin{equation*}
+ w^0=0^{B-1}1^D01^C0^{A-1},\qquad f^0=0^{B-1}1^C01^D0^{A-1}\,.
+\end{equation*}
+Order the two words in the given solution as~$w,f$ so that~$\chi_w-\chi_f=\chi_{w^0}-\chi_{f^0}=(-1)^{C+D+1}s_\nu$. This is possible by Lemma~\ref{B3}. Set
+\begin{equation*}
+ a=A-B,\quad b=D-C,\quad h=|w|_1-C-D,\quad I=B-h,\quad J=C+h\,.
+\end{equation*}
+Here~$I,J\ge1$ by the two strict inequalities of Lemma~\ref{B3}. Define~$F_0(t)=0$, $F_1(t)=1$ and~$F_{j+1}(t)=(1+t)F_j(t)-t(1-z)F_{j-1}(t)$. We claim that
+\begin{equation}\label{Gdifference}
+ G_w-G_f=z(1-z)^{B+C}X^IY^J(X-Y)F_a(X)F_b(Y)\,.
+\end{equation}
+By~\eqref{Gchar} the left side is~$(Y/X)^h(G_{w^0}-G_{f^0})$. For this last difference, record the weights according as the current position is unselected or selected. The transition at a letter of weight~$t$ is right multiplication by~$K_t=\left(\begin{smallmatrix}1&tz\\1&t\end{smallmatrix}\right)$. Put~$U=K_X$, $V=K_Y$, $e=(1,0)$ and~$\ind=(1,1)^{\mathsf T}$. Then
+\begin{equation*}
+ G_{w^0}-G_{f^0}=eU^{B-1}V^C[V^b,U]V^CU^{A-1}\ind\,,
+\end{equation*}
+where~$[V,U]=VU-UV$. Write~$Z=[V,U]$. By Cayley--Hamilton, $[V^b,U]=F_b(Y)Z$, $VZV=\det(V)Z$ and~$UZU=\det(U)Z$. For instance, in~$V^2UV-VUV^2$ the terms containing~$\tr(V)$ cancel. Pairing the factors on both sides of~$Z$ gives
+\begin{equation*}
+ F_b(Y)\big(Y(1-z)\big)^C\big(X(1-z)\big)^{B-1}eZU^a\ind\,.
+\end{equation*}
+Direct multiplication gives~$eZ\ind=0$ and~$eZU\ind=z(1-z)X(X-Y)$. Using the recurrence again gives~$eZU^a\ind=F_a(X)eZU\ind$, proving~\eqref{Gdifference}.
+
+\paragraph{Prefix polynomials.}
+Write~$[j]_t=1+t+\cdots+t^{j-1}$ for~$j\ge1$, $[0]_t=0$ and~$Q_w=[z]G_w$. Since~$F_j(t)|_{z=0}=[j]_t$, we obtain
+\begin{equation}\label{Qnew}
+ Q_w-Q_f=(X-Y)X^IY^J[a]_X[b]_Y\,.
+\end{equation}
+For a word~$z$ let~$M_z=X^{|z|_0}Y^{|z|_1}$ and let~$P_z$ sum~$M_u$ over all prefixes~$u$, including the empty and full prefixes. Then~$P_{w'}=M_wP_w(X^{-1},Y^{-1})$, with~$M_w=X^{A+B-1-h}Y^{C+D+h}$. Two prefixes of unequal lengths differ by a nonempty interval, and there are~$N$ pairs of equal prefixes. Thus
+\begin{equation*}
+ P_wP_{w'}=M_w\big(N+Q_w(X,Y)+Q_w(X^{-1},Y^{-1})\big)\,.
+\end{equation*}
+Substituting~\eqref{Qnew} and using~$M_w=M_f$ yields
+\begin{equation}\label{newP}
+ P_wP_{w'}-P_fP_{f'}=(Y-X)X^{B-1}Y^C[a]_X[b]_Y(1-X^{a+2I}Y^{b+2J})\,.
+\end{equation}
+The two specializations of~\eqref{newP} at~$Y=0$ and~$X=0$ identify the lengths of the end rows and columns, respectively.
+
+\begin{lemma}\label{B5}
+Let~$\nu$ be as in Theorem~\ref{B} and suppose that~$r_\alpha-r_\beta=s_\nu$. The two ribbons have the same unordered pair of end row lengths and the same unordered pair of end column lengths.
+\end{lemma}
+\begin{proof}
+Since~$C\ge1$, the right side of~\eqref{newP} vanishes at~$Y=0$. Only prefixes consisting entirely of zeros contribute, so
+\begin{equation*}
+ [\alpha_1]_X[\alpha_R]_X=[\beta_1]_X[\beta_R]_X\,,
+\end{equation*}
+where~$R$ is the common number of rows. After multiplication by~$(1-X)^2$, the least positive exponent and the degree give the smaller end length and the sum of the two lengths, respectively. This determines the pair even when the lengths coincide. Since~$B\ge2$, we can set~$X=0$ in~\eqref{newP} and apply the same argument to prefixes of ones to recover the end column lengths.
+\end{proof}
+
+\subsection{Comparison at a fixed depth}\label{sec:fixed-depth}
+
+By Lemma~\ref{B3} the two words have the same multiset of zero-run lengths and the same multiset of one-run lengths. Indeed, a row of length~$l\ge2$ gives a zero run of length~$l-1$, and columns give the analogous description of one runs. We next compare individual letters at the same distance from the two ends.
+
+\paragraph{The first change in the sum of two bits.}\label{B6}
+At depth~$i$ the two bits of~$w$ are~$w_i,w'_i=w_{N-i}$. Put~$K=B+C$, so~$N=2K+a+b>2K$. The quadratic part of~\eqref{eq:G} is
+\begin{equation*}
+ (-1)^{C+D}(h_Kh_{N-K}-h_{A+C}h_{B+D})\,.
+\end{equation*}
+By~\eqref{eq:chi}, the two words have equal sums of bits at every depth~$i<K$, and exactly one side differs at~$K$. Before~$K$ a difference on one side must be accompanied by the opposite difference on the other.
+
+\paragraph{Marking a part.}\label{B7}
+To compare longer prefixes we mark one part of a coarsening, as in the boundary series of Shields~\cite[\S2]{SM}. We will also use labelled three-part counts as in~\cite[\S3]{ST}. For~$0\le j<N$ we have
+\begin{equation}\label{eq:boundary}
+ \partial_{h_{N-j}}\chi_w=[z^j]\,U_w(z)U_{w'}(z),\qquad
+ U_w(z)=1-\sum_{w_i=1}\chi_{w_1\cdots w_{i-1}}z^i\,.
+\end{equation}
+Indeed, marking a part of length~$N-j$ leaves two independent coarsenings of total weight~$j$. Each nonempty side contributes a minus sign for the cut next to the marked part. A side of weight one contributes~$-h_1z$, since~$\chi_{\varnothing}=h_1$.
+
+An end bit is~$1$ precisely when the corresponding end row has length one. By Lemma~\ref{B5} the two words therefore have the same unordered pair of end bits. If the bits differ we can orient each word to start with~$1$ and end with~$0$. If they agree we can transpose both ribbons and the target if necessary to make both end bits~$0$. We treat these cases separately.
+
+\section{Words with distinct end letters}\label{mx:section}
+
+For words with distinct ends, equality of the bit sums in Section~\ref{sec:fixed-depth} still allows the left and right bits to be exchanged at many depths. We use coarsenings with two nonsingleton parts to show that the first difference is at depth~$K$ or~$K-1$. Prefix polynomials then determine the possible words in each case. Write~$n=N-1=2K+a+b-1$.
+
+\paragraph{Orientation.}\label{M1}
+By reversing the words independently, arrange that each starts with~$1$ and ends with~$0$. By Lemma~\ref{B5}, both have the same initial run~$1^p$ and the same final run~$0^q$, where~$p,q\ge1$. At depth~$K$ they differ on exactly one side. If this is the right side, replace each word~$z$ by~$\widetilde z=\overline{z'}$ and transpose the target. By the transposition rule in Section~\ref{sec:tools}, this preserves~$K$, exchanges~$a,b$, and exchanges~$p,q$. We use the parameters of the resulting target, and order the words so that
+\begin{equation}\label{mx:orient}
+ w_K=1,\quad f_K=0,\quad w'_K=f'_K,\quad
+ \chi_w-\chi_f=\gamma s_\nu,\quad\gamma=(-1)^{C+D+1}\,.
+\end{equation}
+Indeed the coefficient of~$h_Kh_{N-K}$ is now~$-1$ in the difference. Let~$k$ be the first depth with a difference on either side. Then~$p<k\le K$. If~$k<K$, both sides differ there and~$q<k$ too.
+
+\paragraph{Two nonsingleton parts.}\label{M2}
+Consider a coarsening with exactly two parts of length at least two. We record the lengths of these parts in a symmetric polynomial. Write~$\operatorname{Sym}G=G(x,y)+G(y,x)$ and set~$S_p(x)=[p+1]_{1/x}$. For a word~$z$ with these endpoints, define
+\begin{equation*}
+ F_z(x,y)=\sum_{[i,j]}x^iy^{N-j}\,,
+\end{equation*}
+where~$[i,j]$ ranges over nonempty intervals contained in a run of ones other than the initial run. We claim that
+\begin{equation}\label{mx:two}
+ \operatorname{Sym}\big(S_p(x)(F_w-F_f)\big)
+ =\sum_{i=C+1}^{D}\sum_{j=0}^{C}
+   \operatorname{Sym}\big(x^{A+i}y^{B+j}-x^{B+i}y^{A+j}\big)\,.
+\end{equation}
+In the~$h$-expansion retain only~$h_u h_v h_1^{N-u-v}$ with~$u,v\ge2$. Remove the sign~$(-1)^{N-u-v+1}$ of a coarsening with these parts and send the monomial to~$x^uy^v+x^vy^u$, counting both labellings even when~$u=v$. If one of the two large parts contains every original nonsingleton row, the other consists of initial singleton rows. These choices depend only on~$p,N$ and cancel. Otherwise both large parts contain a nonsingleton row. The retained cuts between them form a nonempty interval~$[i,j]$ as above. With~$t$ singleton rows before the first large part, their sizes are~$i-t,N-j$. Every~$0\le t\le p$ is possible, since~$i\ge p+2$ and~$j\le N-2$. This proves the left side.
+
+Use
+\begin{equation}\label{mx:expand}
+ H(L,j)=\sum_{i=0}^j(-1)^i h_{L+i} e_{j-i}\,.
+\end{equation}
+Each hook already supplies one large factor, so only the pure~$h_1$ term of the elementary function can contribute. The signs cancel by~\eqref{mx:orient}, and the square of indices~$0\le i,j\le C$ cancels by symmetry. This proves~\eqref{mx:two}. For the pair~$\widetilde w,\widetilde f$ in this order, the same formula holds with the transformed parameters, $q$ in place of~$p$, and the negative of the right side. Indeed the coefficient of~$h_Kh_{N-K}$ in the transformed difference is~$+1$.
+
+The lowest total degree on the right of~\eqref{mx:two} is~$N-D+1$. Its positive and negative unordered pairs, with both labellings understood, are respectively
+\begin{equation}\label{mx:pairs}
+ \{B,A+C+1\},\qquad \{A,B+C+1\}\,.
+\end{equation}
+A noninitial run of ones of length~$l$ has lowest possible degree~$N-l+1-p$, attained only by taking the full run and~$t=p$. Consequently, when~$p=C$ some noninitial run must have length at least~$b$.
+
+Let~$\mathbf 1_{\mathcal E}$ denote the indicator of an event and put~$T_i=\mathbf 1_{w_iw_{i+1}=10}-\mathbf 1_{f_if_{i+1}=10}$. We have
+\begin{equation}\label{mx:fall}
+ T_i+T_{n-i}=0\qquad(1\le i<n)\,.
+\end{equation}
+To see this, multiply~\eqref{mx:two} by~$(1-x^{-1})(1-y^{-1})$. A run in positions~$l+1,\ldots,e$ contributes to the transformed~$F_z$ the expression
+\begin{equation*}
+ x^l y^{N-e-1}-x^e y^{N-e-1}
+ +(1-x^{-1})\sum_{j=l+1}^e x^j y^{N-j}\,.
+\end{equation*}
+After multiplication by~$S_p(x)$, the last factor~$1-x^{-1}$ becomes~$1-x^{-p-1}$. As~$p\ge1$, the only term of degree~$n$ is~$-x^e y^{n-e}$. The common initial runs cancel. On the right the geometric sums give
+\begin{equation*}
+ \operatorname{Sym}\big(
+ (x^{A+D}-x^{A+C})(y^{B+C}-y^{B-1})
+ -(x^{B+D}-x^{B+C})(y^{A+C}-y^{A-1})\big)\,.
+\end{equation*}
+The terms of degree~$N-b$ cancel under symmetrization. The remaining degrees~$N,N-C-1,N-D-1$ all differ from~$n$. Reading degree~$n$ proves~\eqref{mx:fall}.
+
+\subsection{Differences before depth \texorpdfstring{$K$}{K}}\label{sec:before-depth}
+
+Suppose~$k<K$. We compare the possible starting points of intervals of cuts that end at a fixed depth. In this way we first bound the distance between successive differences and then rule out every difference before~$K-1$.
+
+\paragraph{Separation of differences.}\label{M3}
+For~$1\le i\le K$ put
+\begin{equation*}
+ D_i(x)=\sum_{j=1}^{i}x^j\left(
+ \mathbf 1_{w_j\cdots w_i=1^{i-j+1}}-
+ \mathbf 1_{f_j\cdots f_i=1^{i-j+1}}\right)\,.
+\end{equation*}
+Define~$R_i$ in the same way for~$w',f'$ and put~$R_i=0$ for~$i\le0$. Taking~$[y^{N-i}]$ in~\eqref{mx:two} gives
+\begin{equation}\label{mx:interval}
+ S_p(x)D_i(x)+\sum_{j=i-p}^{i} R_j(x)=
+ \begin{cases}
+  0 & i<K,\\
+  x^B[C+1]_x & i=K\,.
+ \end{cases}
+\end{equation}
+Indeed the unswapped term reads intervals ending at~$i$, while a factor~$y^{-t}$ in the swapped term reads reflected intervals ending at~$i-t$. The initial run cancels on the left and its reflection lies beyond depth~$K$. The largest~$y$-exponent on the right is~$N-K$. Let~$\widetilde D_i,\widetilde R_i$ denote the same polynomials for~$\widetilde w,\widetilde f$ in this order. By the sign change for the transposed pair in~\eqref{mx:two}, their version of~\eqref{mx:interval} uses~$q$ in place of~$p$ and has right side~$-x^{C+1}[B]_x$ at~$i=K$.
+
+Call~$i<K$ a switch if~$w_i\ne f_i$, and write~$d_i=w_i-f_i$ there. Consider the two pairs
+\begin{equation*}
+ (w_i,1-w'_i),\qquad (f_i,1-f'_i)\,.
+\end{equation*}
+The number of coordinates dropping from~$1$ to~$0$ as~$i$ advances to~$i+1$ is the same in the two pairs by~\eqref{mx:fall}. Before~$K$ the pairs agree at a nonswitch, and are~$11,00$ in some order at a switch.
+
+Consider a maximal block of switches before~$K$, starting at~$s$. Its sign is constant, since exchanging~$11$ and~$00$ would give unequal drop counts. Just before the block both pairs must be~$00$, since the transition to~$11$ has no drop. If the block ends before~$K-1$, the next pairs must both be~$11$, since the transition from~$00$ has no drop. Thus~$R_i=0$ at every nonswitch~$i<K$. Indeed, after each block the first common right bit is~$0$, so a common terminal interval of ones cannot extend across that position.
+
+Let~$l$ be the number of consecutive common ones immediately before~$s$ in~$w',f'$. The preceding bit is a common zero, since both reversed words start with zero and each earlier block is followed by a common right zero. Writing~$\delta=d_s$ gives
+\begin{equation*}
+ D_s=\delta x^s,\qquad R_s=-\delta\sum_{j=s-l}^{s}x^j,\qquad
+ R_j=0\quad(s-l-1\le j<s)\,.
+\end{equation*}
+If~$l>p$, only~$R_s$ contributes to~$x^{s-l}$ in~\eqref{mx:interval} at~$s$. If~$l<p$, the term~$\delta x^{s-l-1}$ from~$S_pD_s$ cannot occur in any earlier~$R_j$ with~$j<s-l-1$. Both alternatives are impossible, so~$l=p$.
+
+If~$s+1<K$ is a switch too, then
+\begin{equation*}
+ D_{s+1}=\delta(x^s+x^{s+1}),\qquad
+ R_{s+1}=-\delta\sum_{j=s-p}^{s+1}x^j\,.
+\end{equation*}
+At~$s+1$ the coefficient of~$x^{s-p}$ in~\eqref{mx:interval} would be~$\delta-\delta-\delta\ne0$. Hence every block is a singleton. For~$s<i\le\min(s+p,K-1)$ both left bits are~$1$. The first step follows because both pairs equal~$11$ immediately after the switch. Inductively, no switch can immediately follow a common left~$1$. In the sum in~\eqref{mx:interval} the only nonzero term is then~$R_s$, giving~$D_i=\delta x^s$, which rules out a common left~$0$. Since a switch requires a preceding common left~$0$, consecutive switches are at distance at least~$p+2$. The transformed pair has the same switches and signs, giving distance at least~$q+2$ as well.
+
+\paragraph{The last possible switch.}\label{M4}
+If~$K-1$ is a nonswitch, the common left bit there must be zero. Otherwise only the left coordinate of~$f$ drops at the next step, and the right coordinates behave identically. Thus~$D_K=x^K$. A switch at~$s\in[K-p,K-2]$ would give common left ones through~$K-1$ by the \hyperref[M3]{description of the bits following a switch}. Also~$R_K=0$ since~$R_{K-1}=0$ and the right bits agree at~$K$.
+
+If~$K-1$ is a switch, write~$t=w'_K=f'_K$. If~$d_{K-1}=-1$, the two pairs start at~$00,11$ and end at~$(1,1-t),(0,1-t)$, respectively. The first has no drop and the second has at least one. Thus~$d_{K-1}=1$. The pairs now start at~$11,00$, so equal drop counts require~$t=0$. By the \hyperref[M3]{description of the bits preceding a switch}, the two pairs at~$K-2$ are~$00$, and exactly~$p$ consecutive common ones precede~$K-1$ in~$w',f'$. Hence
+\begin{equation*}
+ D_K=x^{K-1}+x^K,\quad R_K=0,\quad R_{K-1}=-S_p(x)x^{K-1}\,,
+\end{equation*}
+with all remaining~$R_j$ in the sum zero. In either case~\eqref{mx:interval} yields~$S_p(x)x^K=x^B[C+1]_x$, so~$p=C$.
+
+Suppose there is a switch at or before~$K-2$, and let~$s$ be the last such switch. In the transformed version of~\eqref{mx:interval} at~$K$ the right side contains~$x^{s+1}$ since~$C<s\le K-2$. We show that the left side does not. If~$K-1$ is a nonswitch, the transformed left bits agree from~$s+1$ through~$K$, so~$\deg\widetilde D_K\le s$. If~$K-1$ is a switch, the transformed left bits immediately before it are both zero and those at~$K$ agree. Thus only~$x^{K-1}$ can occur in~$\widetilde D_K$. Even after multiplication by~$S_q$ its exponent is at least~$K-1-q\ge s+2$. Finally~$\widetilde R_j$ has degree at most~$s$ for~$j\le s$. For~$j>s$ an interval starting at~$s+1$ is impossible because the original left bits there equal~$1$, giving transformed right bits~$0$. Thus, if~$k<K$, the only switch before~$K$ is at~$k=K-1$.
+
+\subsection{Common prefixes and lattice paths}\label{sec:prefixes}
+
+To determine the common prefix up to the first difference, we differentiate with respect to~$h_{A+D}=h_{N-K}$. When the first difference occurs on both sides, we also recover the common prefix read from the right.
+
+\begin{lemma}\label{M5}
+Suppose~$r_\alpha-r_\beta=s_\nu$ with~$\nu$ as in Theorem~\ref{B}. Let~$w,f$ be the two cut words, each beginning with~$1$ and ending with~$0$, and assume~\eqref{mx:orient} with~$K=B+C$. Let~$k$ be the least~$i$ for which~$(w_i,w'_i)\ne(f_i,f'_i)$. Write~$P$ for the common prefix of~$w,f$ of length~$k-1$ and~$Q$ for that of~$w',f'$ of the same length. Then~$k\in\{K,K-1\}$ and
+\begin{equation}\label{mx:first}
+ \renewcommand{\arraystretch}{1.32}
+ \begin{array}{c|cc}
+ &P&Q\\ \hline
+ k=K&1^C0^{B-1}&\text{unspecified}\\
+ k=K-1&1^C0^{B-2}&0^{B-2}1^C\,.
+ \end{array}
+\end{equation}
+In the second case~$B\ge3$.
+\end{lemma}
+\begin{proof}
+By~\eqref{mx:orient} we have~$k\le K$, and Section~\ref{sec:before-depth} excludes~$k<K-1$. To compute the derivatives in~\eqref{eq:boundary}, we separate the terms retaining the last cut from the others. For a bit~$e$ this gives
+\begin{equation}\label{mx:extend}
+ \chi_{Pe}=\chi_{P0}-e h_1\chi_P\qquad(e=0,1)\,.
+\end{equation}
+If~$k=K$, only the left term in~\eqref{eq:boundary} changes at~$j=K$, so the derivative of~$\chi_w-\chi_f$ is~$-\chi_P$. If~$k=K-1$, the calculation at the last switch in Section~\ref{sec:before-depth} gives
+\begin{equation}\label{mx:earlybits}
+ w=P11\cdots,\quad f=P00\cdots,\qquad
+ w'=Q00\cdots,\quad f'=Q10\cdots\,.
+\end{equation}
+At~$j=k$ the target derivative vanishes, so~\eqref{eq:boundary} gives~$-\chi_P+\chi_Q=0$. At~$j=K$, a split into two positive weights can change only at~$(1,k)$ or~$(k,1)$. The second split contributes zero since both reversed words start with zero. The left term and the split~$(1,k)$ therefore give~$-\chi_{P1}-h_1\chi_Q=-\chi_{P0}$ by~\eqref{mx:extend}. By~\eqref{eq:G} and~\eqref{mx:orient} the target derivative at~$h_{N-K}$ is~$-(-1)^C H(B,C)$ in both cases.
+
+If~$\chi_z=(-1)^j H(L,j)$ for~$L\ge2$, $j\ge1$, the top ordinary degree gives the row multiset~$L,1^j$. An interior long row would give coefficient~$-2$ at~$h_1h_{L+j-1}$, whereas a hook gives~$-1$. Thus~$z=1^j0^{L-1}$ or its reverse. Applying this observation to~$P$ or~$P0$ and using the initial~$1$ determines~$P$ in~\eqref{mx:first}. In the second case~$B=2$ would give~$P=1^C$, contrary to the initial zero of~$Q$, since~$\chi_Q=\chi_P$ would give~$Q=1^C$. Thus~$B\ge3$. Now~$\chi_Q=\chi_P$ and the initial zero of~$Q$ determine~$Q$.
+\end{proof}
+
+In particular, the initial run has length~$p=C$ in both cases, and the final run has length~$q=B-2$ if~$k=K-1$.
+
+\paragraph{The region between two paths.}\label{M6}
+Write~$x,y$ for~$X,Y$ in~\eqref{newP}, and put~$r=|w|_1=|f|_1$. Thus~$h=r-C-D$, $I=B-h$ and~$J=C+h$. The monomial~$E=x^{a+2I}y^{b+2J}$ has degree~$N$ and both exponents are at least three. Since the sign in~\eqref{mx:orient} is the one used for the comparison pair in Section~\ref{sec:G}, we may apply~\eqref{newP}. By Lemma~\ref{M5}, the number of zeros in~$P$ is~$d_0=k-C-1$. Define~$L,L^*$ by
+\begin{equation}\label{mx:path}
+ P_w-P_f=(y-x)x^{d_0}y^C L,\qquad
+ P_{w'}-P_{f'}=-(y-x)x^{d_0}y^C L^*\,.
+\end{equation}
+The first quotient is a polynomial by the common prefix and specialization~$x=y$. In
+\begin{equation*}
+ P_wP_{w'}-P_fP_{f'}=(P_w-P_f)P_{w'}+(P_{w'}-P_{f'})P_f
+\end{equation*}
+the left side is divisible by~$(y-x)x^{d_0}y^C$ by~\eqref{newP}, since~$d_0\le B-1$. This divisor is coprime to~$P_f$ because~$P_f$ has constant term one and the divisor is a product of homogeneous linear factors. Hence~$L^*$ is a polynomial as well. We obtain
+\begin{equation}\label{mx:comparison}
+ LP_{w'}-L^*P_f=x^{K-k}[a]_x[b]_y(1-E),\qquad
+ L^*=x^{n-r-2d_0-1}y^{r-2C-1}L^\vee\,.
+\end{equation}
+Here~$L^\vee=L(x^{-1},y^{-1})$. The reflection formula follows by substituting~$P_{z'}=M_zP_z(x^{-1},y^{-1})$ in~\eqref{mx:path}.
+
+To read a row of~$L$, let~$z$ be either suffix after~$P$. Summing the differences of successive prefix monomials gives
+\begin{equation}\label{mx:tel}
+ (1-x)P_z=1-xM_z+(y-x)\sum_{i:z_i=1}M_{z_1\cdots z_{i-1}}\,.
+\end{equation}
+Read zeros as right steps and ones as up steps. For~$z=w,f$, start immediately after~$P$ and let~$l_z(j)$ count the zeros before up step~$j+1$ and~$m_z(i)$ the ones before right step~$i+1$. By subtracting the telescoping identities in~\eqref{mx:tel} and their versions with the letters exchanged,
+\begin{equation}\label{mx:rows}
+ [y^j]L=\frac{x^{l_w(j)}-x^{l_f(j)}}{1-x},\qquad
+ [x^i]L=\frac{y^{m_f(i)}-y^{m_w(i)}}{1-y}\,.
+\end{equation}
+Rows or columns beyond the respective step counts are zero. Thus each nonzero row or column is a consecutive interval with constant coefficient~$1$ or~$-1$. The same holds for~$L^*$ by reflection. A positive row~$x^s+\cdots+x^{t-1}$ locates the corresponding up steps after~$s$ and~$t$ zeros, respectively. In particular, suppose~$w=PUS$ and~$f=PVT$ with~$M_U=M_V$ and~$P_U-P_V=(y-x)L$. Then~$S=T$. Indeed subtracting the prefix differences of those blocks leaves equal prefix polynomials for the suffixes, and the unique monomial at each degree recovers every step.
+
+Write~$u$ for the initial run of ones in~$w$ after~$P$, and~$v$ for the initial run of zeros in~$f$ after~$P$, counting only the letters after~$P$. Both are positive, and
+\begin{equation}\label{mx:uv}
+ L(x,0)=[v]_x,\qquad L(0,y)=[u]_y\,.
+\end{equation}
+
+\section{The two depths for distinct ends}\label{sec:depth}
+
+By Lemma~\ref{M5}, the first difference occurs at depth~$K$ or~$K-1$ in the orientation of~\eqref{mx:orient}. We use the two axes of~$L$ to recover the runs immediately following the common prefix in each case.
+
+\begin{proposition}\label{M}
+Let~$\nu$ be as in Theorem~\ref{B} and let~$\alpha,\beta$ be compositions of~$|\nu|$. Suppose that in each cut word the first and last letters differ. Then~$r_\alpha-r_\beta=s_\nu$ if and only if, up to independent reversal, the ordered pair~$(\alpha,\beta)$ belongs to Family~\ref{F3} with~$d=0$, Family~\ref{F4} with~$A=B+1$, or one of Families~\ref{F5} and~\ref{F6} in Table~\ref{tab:families}.
+\end{proposition}
+
+We work in the orientation of~\eqref{mx:orient} in Sections~\ref{sec:at-K} and~\ref{sec:before-K}. We then \hyperref[proof:distinct]{return to the original orientation} to identify the ordered pair~$(\alpha,\beta)$.
+
+\subsection{A first difference at depth \texorpdfstring{$K$}{K}}\label{sec:at-K}
+
+The first case will give Family~\ref{F3} with~$D=C+1$. We first determine~$u$, exclude~$b\ge2$ by considering~$v=1$ and~$v\ge2$ separately, and then recover both words.
+
+\paragraph{The first run after the prefix.}\label{M7}
+Assume~$k=K$. By~\eqref{mx:first}, we have~$P=1^C0^{B-1}$. The reflection in~\eqref{mx:comparison} is now
+\begin{equation*}
+ L^*=x^{a-h}y^{b+h-1} L^\vee\,.
+\end{equation*}
+Since both polynomials have nonnegative exponents,
+\begin{equation}\label{mx:box}
+ \supp L\cup\supp L^*\subseteq [0,a-h]\times[0,b+h-1]\,.
+\end{equation}
+Let~$i$ be the first difference from the right. Write~$\rho,\sigma$ for the numbers of zeros and ones in the common prefix of~$w',f'$ of length~$i-1$. Factoring out~$x^\rho y^\sigma$ from~$P_{w'}-P_{f'}$ leaves a multiple of~$y-x$ whose quotient has constant term~$w'_i-f'_i$. By~\eqref{mx:path}, the support of~$L^*$ has a coordinatewise least point~$(l_1,l_2)$ satisfying
+\begin{equation}\label{mx:least}
+ \begin{aligned}
+ (l_1,l_2)&=(\rho-B+1,\sigma-C),\qquad l_1+l_2=i-K>0,\\
+ [x^{l_1}y^{l_2}]L^*&=f'_i-w'_i\,.
+ \end{aligned}
+\end{equation}
+
+Evaluating~\eqref{mx:comparison} on the axes gives
+\begin{equation}\label{mx:axes}
+ L^*(x,0)=[v]_x[q+1]_x-[a]_x,\qquad
+ L^*(0,y)=\frac{[u]_y-[b]_y}{[C+1]_y}\,.
+\end{equation}
+If both restrictions were nonzero, their common lower bound in~\eqref{mx:least} would be the origin, contrary to~$i>K$. If~$v\ge2$, the signed intervals in~\eqref{mx:rows} and reflection give
+\begin{equation}\label{mx:conv}
+ \min(v,q+1)=2,\quad m=\max(v,q+1),\quad a\in\{m,m+1\}\,.
+\end{equation}
+Indeed a coefficient exceeding two in the product is impossible. For shorter length two the product has coefficients~$1,2,\ldots,2,1$ in degrees~$0,\ldots,m$. Subtracting~$[a]_x$ must leave one signed interval. The only possibilities are~$x+\cdots+x^m$ or~$x+\cdots+x^{m-1}$.
+
+When~$u\ge2$,~\eqref{mx:rows} gives
+\begin{equation*}
+ [y]L=[d_1]_x\quad(d_1\ge1),\qquad
+ [y]P_{w'}=x^q[t+1]_x\,,
+\end{equation*}
+where~$d_1=l_f(1)$ and~$t$ counts the zeros immediately after the first one of~$w'$. Suppose~$u\ne b$. Then~$L^*(x,0)=0$, so~$v=1$ and~$q=a-1$ by~\eqref{mx:axes} and~\eqref{mx:conv}. The least point of~$L^*$ is~$(0,\min(u,b))$. If~$u\ge2$, taking~$[y]$ in~\eqref{mx:comparison} gives
+\begin{equation*}
+ [d_1]_x[a]_x+x^q[t+1]_x-[y]L^*
+       =\mathbf 1_{b\ge2}[a]_x\,.
+\end{equation*}
+The first two terms contribute at least two at~$x^q$. For~$b\ge2$ we have~$[y]L^*=0$, and for~$b=1$ the right side vanishes while each coefficient of~$L^*$ has absolute value at most one. Both are impossible. If~$u=1<b$, the least point~$(0,1)$ has negative coefficient, so by~\eqref{mx:least}~$w'_{K+1}=1$, $f'_{K+1}=0$. But~$T_K=1$, and~\eqref{mx:fall} requires a~$10$ in~$f$ at the reflected position, giving~$f'_{K+1}=1$. Thus~$u=b$. Since~$y^{b-1}$ occurs in~$L$, we have~$h\ge0$ by~\eqref{mx:box}.
+
+\paragraph{Excluding~$b\ge2$ with~$v=1$.}\label{M8}
+Suppose~$b\ge2$ and~$v=1$. Put~$q_0=q+1$. If~$q_0<a$, the least point of~$L^*$ is~$(q_0,0)$. At~$x^qy$ in~\eqref{mx:comparison} there is no contribution from~$L^*P_f$, and each of~$[d_1]_x[q_0]_x$ and~$x^q[t+1]_x$ contributes at least one at~$x^q$, against one on the right.
+
+If~$q_0>a$, then~$L^*(x,0)=x^a+\cdots+x^{q_0-1}$. By~\eqref{mx:box}, $q_0-1\le a-h\le a$, so~$q_0=a+1$, $h=0$. The least point is~$(a,0)$, so reflection confines~$L$ to the vertical axis. If~$q_0=a$, both axes of~$L^*$ vanish. Taking~$[y]$ gives
+\begin{equation*}
+ [y]L^*=([d_1]_x-1)[a]_x+x^q[t+1]_x\,.
+\end{equation*}
+If~$d_1>1$ the terms overlap at~$x^q$ since~$q=a-1\ge1$. Thus~$d_1=1$ and the least point is~$(a-1,1)$. The reflection of~$y^{b-1}$ has height~$h\ge1$ and width~$a-h\ge a-1$, whence~$h=1$. Again~$L$ is confined to the vertical axis.
+
+In either remaining case~$L=[b]_y$, $L^*=x^qy^{a-q}L$ and~$a-q\in\{0,1\}$. Cancelling~$L$ gives
+\begin{equation*}
+ P_{w'}-x^qy^{a-q}P_f=[a]_x(1-E)\,.
+\end{equation*}
+Comparing degrees~$a$ through~$n$ gives~$w'=0^q1^{a-q}S$, where~$S$ is the length~$n-a$ prefix of~$f$. On the other hand, $L=[b]_y$ accounts precisely for exchanging~$1^b0$ and~$01^b$ after~$P$, with equal suffixes thereafter by~\eqref{mx:rows}. Their common suffix has length~$K+a-1\ge a$, so~$f=S1^{a-q}0^q$. Since~$S$ ends in~$P'$, the lengths give
+\begin{equation*}
+ w=P\,1^b0\,P'1^{a-q}0^q,\qquad
+ f=P\,01^b\,P'1^{a-q}0^q\,.
+\end{equation*}
+Only the run~$1^b$ moves. Its negative pair at degree~$N-D+1$ in~\eqref{mx:two} is~$\{B+1,A+C\}$. This differs from the required negative pair in~\eqref{mx:pairs} if~$a>1$. If~$a=1$ then~$q=1$ and the only nonzero~$T_i$ occur at~$K+b-1,K+b$. Their sum of indices must be~$n$ by~\eqref{mx:fall}, forcing~$a=b$, again impossible.
+
+\paragraph{Excluding~$b\ge2$ with~$v\ge2$.}\label{M9}
+Suppose now that~$b,v\ge2$. By~\eqref{mx:conv}, $a\ge2$ and the least point of~$L^*$ is~$(1,0)$ with positive coefficient. By~\eqref{mx:least}, $w'_{K+1}=0$ and~$f'_{K+1}=1$. Write~$V$ for their common prefix of length~$K$. Equation~\eqref{eq:boundary} at~$j=K+1$ gives
+\begin{equation*}
+ -\chi_{P1}+\chi_V=h_1\chi_P\,.
+\end{equation*}
+Indeed the possible cross term vanishes since the first right bit is zero. On the target side only~$H(A,D)$ has a factor with index~$N-K-1=A+D-1$, since~$a,b\ge2$, and~\eqref{mx:expand} gives the displayed sign. By~\eqref{mx:extend}, $\chi_V=\chi_{P0}$, hence~$V=0^B1^C$ by the hook calculation in the proof of Lemma~\ref{M5}. Thus~$q=B$, $v=2$ and~$a=B+1$ or~$B+2$.
+
+Let~$u'$ be the run length of zeros starting at~$K+1$ in~$w'$. Apply~\eqref{mx:two} to~$\widetilde w,\widetilde f$ with its negative right side. Taking~$[x^{C+1}]$, dividing by~$y^{N-K}$ and putting~$t=1/y$ yields
+\begin{equation}\label{mx:transpose}
+ t[u']_t-[2]_t[B+1]_t=-[a]_t\,.
+\end{equation}
+Indeed the transformed words start with~$1^B0^C$. The unswapped term requires a run starting at~$K+1$ and removal of all~$B$ initial singleton rows. Only the first word has that run. For the swapped term the interval must end at~$N-C-1$. Immediately before the final~$0^C$ the two runs of ones have lengths~$B-1$ and~$B+1$. The extra starts at~$N-K-1,N-K$ in the second word give the subtracted term. On the target side the terms are~$-y^{D+1+i}$ for~$B\le i\le A-1$ before division.
+
+Thus~$u'=B+1$ when~$a=B+1$, and~$u'=B$ when~$a=B+2$. The word between~$1^b$ and~$0^{u'}$ in~$w$ has length~$a-u'$. In the second case the intervening word is~$01$ by maximality, so no zero run exceeds~$B$, whereas~$f$ starts with~$1^C0^{B+1}$. In the first case the two runs are adjacent and
+\begin{equation*}
+ w=1^C0^{B-1}1^b0^{B+1}1^C0^B\,.
+\end{equation*}
+The final run of ones of~$f$ has length at least~$C+1$. Comparing the two multisets of run lengths, we obtain~$b>C$ and
+\begin{equation*}
+ f=1^C0^{B+1}1^C0^{B-1}1^b0^B\,.
+\end{equation*}
+Only the runs of length~$b$ reach the lowest degree in~\eqref{mx:two}. The negative pair~$\{B+1,A+C\}$ differs from~$\{A,B+C+1\}$ in~\eqref{mx:pairs} since~$a>1$.
+
+\paragraph{Reconstructing the words for~$b=1$.}\label{M10}
+We have excluded both alternatives for~$b\ge2$. Now~$u=1$ and~$T_K=1$. By~\eqref{mx:fall} and agreement on the right at~$K$,
+\begin{equation*}
+ w'_K=f'_K=0,\qquad w'_{K+1}=0,\qquad f'_{K+1}=1\,.
+\end{equation*}
+Since~$L^*(0,y)=0$, the least point in~\eqref{mx:least} is~$(1,0)$ with positive coefficient. If~$v=1$, the first term of~\mbox{$[q+1]_x-[a]_x$} is~$+x$. Hence~$a=1$ and \eqref{mx:box} gives~$q=1$, $h=0$.
+
+Let~$v\ge2$ and write~$V$ for the common right prefix of length~$K$. Suppose first that~$q>1$. By~\eqref{mx:conv}, $v=2$ and~$a=q+1$ or~$q+2$. Both left bits at~$K+1$ are zero. At~$N-K-1=A+C$ the hooks~$H(A,D)$ and~$H(A,C)$ both contribute, while~$B+D<A+C$. Equation~\eqref{eq:boundary} at~$j=K+1$ gives
+\begin{equation*}
+ \chi_V=(-1)^C\big(h_1H(B,C)-H(B,C+1)\big)\,.
+\end{equation*}
+By~\eqref{prod}, joining~$(B,1^C)$ to~$(1)$ gives
+\begin{equation*}
+ h_1H(B,C)-H(B,C+1)=r_{(B,1^{C-1},2)}\,.
+\end{equation*}
+Thus the term of highest ordinary degree in~$\chi_V$ is~$(-1)^C h_B h_2 h_1^{C-1}$. Since the first row of~$V$ has length~$q+1\ge3$ and the last has length at least two, we obtain~$V=0^{B-1}1^C0$ and~$q=B-1$.
+
+If~$a=q+1$, the degree of~$L^*(x,0)$ is~$a$, so~$h=0$. Reflection on the horizontal axis would preserve the number of terms, but~$L(x,0)$ has two and~$L^*(x,0)$ has~$q+1$. If~$a=q+2$, then~$L^*(x,0)=x+\cdots+x^q$, so~$h\le2$. For~$h=0$ the reflection of~$1+x$ starts at~$x^{a-1}$. For~$h=2$ the reflection of~$x^q$ is~$y^2$, contradicting~$u=1$. Thus~$h=1$ and reflection gives
+\begin{equation*}
+ L=1+x+y(x+\cdots+x^q)\,.
+\end{equation*}
+The block between~$P$ and~$V'$ has length~$a+1$ and contains~$r-2C=2$ ones. The two rows in~\eqref{mx:rows} place these ones after~$0,1$ zeros in~$w$ and after~$2,q+1$ zeros in~$f$. Hence
+\begin{equation*}
+ w=P\,1010^qV',\qquad f=P\,0010^{q-1}1V'\,.
+\end{equation*}
+The longest zero run of~$w$ has length~$q+1=B$, whereas~$f$ contains a zero run of length~$B+1$.
+
+It remains to consider~$q=1$, $v\ge2$. Put~$m=v$. If~$a=m+1$, then~$L^*(x,0)=x+\cdots+x^{m-1}$. The least horizontal coordinate of~$L^*$ is one, so the largest one of~$L$ is~$a-h-1\ge m-1$. Thus~$h\le1$, and~$h=0$ is impossible since the axis lengths differ. For~$h=1$ we have
+\begin{equation*}
+ L=[m]_x+yx[m-1]_x\,.
+\end{equation*}
+Again the middle block has length~$a+1$ and two ones. Their preceding zero counts are~$0,1$ in~$w$ and~$m,m$ in~$f$, giving
+\begin{equation*}
+ w=P\,1010^{m-1}V',\qquad f=P\,0^m11V'\,.
+\end{equation*}
+Since~$P$ ends in zero and~$V'$ starts with zero, the numbers of runs of ones differ.
+
+Including the case~$v=1$, only~$q=1$, $a=v$ remains. Since~$L^*(x,0)=x[a]_x$ has degree~$a\le a-h$ and~$h\ge0$, we get~$h=0$, so~$L=[a]_x$, $L^*=xL$. Equation~\eqref{mx:comparison} becomes~$P_{w'}-xP_f=1-E$. Degrees one through~$n$ give~$w'=0S$, $f=S0$. The row of~$L$ accounts for the exchange of~$10^a$ and~$0^a1$ after~$P$, with a common suffix of length~$K$ thereafter. Since~$S$ ends in~$P'$, we obtain
+\begin{equation*}
+ w=P\,10^aP'0,\qquad f=P\,0^a1P'0\,.
+\end{equation*}
+These words correspond to~$(1^C,B,A,1^{C-1},2)$ and~$(1^C,A,B,1^{C-1},2)$, respectively. Since~$r=2C+1$ and~$\gamma=1$, the latter is the positive ribbon. This gives Family~\ref{F3} with~$D=C+1$.
+
+\subsection{A first difference at depth \texorpdfstring{$K-1$}{K-1}}\label{sec:before-K}
+
+In this case we know both prefixes. Let~$v'$ be the length of the run of zeros immediately after~$Q$ in~$w'$. The two axis equations leave two possibilities for~$(v',a)$. To determine the intervening word, we first restrict~$b$ and then compare run lengths and multiplicities in~\eqref{mx:two}.
+
+\paragraph{Restrictions on the parameters.}\label{M11}
+Assume~$k=K-1$. By~\eqref{mx:first} and~\eqref{mx:earlybits},
+\begin{equation*}
+ P=1^C0^q,\qquad Q=0^q1^C,\qquad q=B-2\ge1\,,
+\end{equation*}
+and the next two bits of~$w,f,w',f'$ are respectively~$11,00,00,10$. Thus~$u,v,v'\ge2$. Since~$P$ and~$Q$ have the same letter counts,~\eqref{mx:rows} applies to~$L^*$ with~$f',w'$ after~$Q$ in that order. In particular~$L^*(x,0)=[v']_x$ and~$L^*(0,y)=1$. On the axes~\eqref{mx:comparison} reads
+\begin{equation*}
+ [v]_x[q+1]_x=[v']_x+x[a]_x,\qquad [u]_y=[C+1]_y\,.
+\end{equation*}
+Hence~$u=C+1$ and~$\min(v,q+1)=2$ by the largest coefficient. Put~$m=\max(v,q+1)$. Subtracting the constant term in the first identity leaves two intervals starting at degree one and ending at~$m$ and~$m-1$. Consequently
+\begin{equation}\label{mx:early}
+ v+q=m+1,\qquad
+ (v',a)=(m,m)\quad\text{or}\quad(m+1,m-1)\,.
+\end{equation}
+
+\paragraph{The coefficient of $x$.}
+Let~$t$ count the ones before the second zero after~$P$ in~$w$, and~$t'$ those before the second zero after~$Q$ in~$f'$. These zeros exist by the common letter counts and the two zeros in the opposite words. We have~$t\ge C+1$, $t'\ge1$. By~\eqref{mx:rows}, $[x]L=[t]_y$ and~$[x]L^*=[t']_y$. Also~$[x]P_f=y^C$, while~$[x]P_{w'}$ is~$1$ if~$q\ge2$ and~$[C+1]_y$ if~$q=1$. Thus
+\begin{equation}\label{mx:xcoeff}
+ [t]_y-y^C+[C+1]_y\big(R-[t']_y\big)=[b]_y,\qquad
+ R=\begin{cases}1&q\ge2,\\{}[C+1]_y&q=1.\end{cases}
+\end{equation}
+If~$q\ge2$, the coefficient of~$y^C$ would be negative for~$t'>1$. Hence~$t'=1$, and comparing coefficients in~$[t]_y-y^C=[b]_y$ gives~$t=C+1$ and~$b=C$. Now suppose~$q=1$. If~$t'<C$, the coefficient of~$y^{t'}$ is at least two. If~$t'=C$, the last summand is~$y^C[C+1]_y$. The intervals in~$[t]_y+y^{C+1}[C]_y$ must be consecutive and disjoint, so~$t=C+1$ and~$b=2C+1$. If~$t'\ge C+1$, the coefficients through degree~$C-1$ are one and that of~$y^C$ is zero, giving~$b=C$. Thus either~$b=C$ or~$q=1$, $t'=C$ and~$b=2C+1$.
+
+\paragraph{The intervening word.}\label{M12}
+Write
+\begin{equation*}
+ w=1^C0^q1^{C+1}Z0^{v'}1^C0^q\,.
+\end{equation*}
+The indicated runs of opposite letters cannot overlap. Counting positions gives~$|Z|=a+b+2-C-v'$. If nonempty, $Z$ starts with zero and ends with one by maximality. In the exceptional case~$q=1$, $b=2C+1$ we have~$v=m$. For~$v'=m$, the length of~$Z$ is~$C+3$. Since~$f$ starts with~$1^C0^{m+1}$, the word~$Z$ must contain a run of~$m+1\ge3$ zeros. Thus it contains at most~$C$ ones. For~$v'=m+1$ the entire length of~$Z$ is~$C+1$. In either case every run of ones in~$w$, and hence in~$f$, has length at most~$C+1<b$. But~$p=C$, so some noninitial run must have length at least~$b$ by the degree comparison following~\eqref{mx:pairs}.
+
+We now have~$b=C$. If~$v'=m$, then~$|Z|=2$ and~$Z=01$. No zero run in~$w$ exceeds~$m$, but the first zero run in~$f$ has length~$q+v=m+1$. Therefore~$Z$ is empty, $a=m-1$, $v'=m+1$, and
+\begin{equation}\label{mx:forced}
+ \begin{aligned}
+ w&=1^C0^q1^{C+1}0^{m+1}1^C0^q,\\
+ f&=1^C0^{m+1}1^C0^q1^{C+1}0^q\,.
+ \end{aligned}
+\end{equation}
+Indeed the first zero run and the final zero run of~$f$ are fixed, and the last run of ones has length at least~$C+1$ by~\eqref{mx:earlybits}. The run multisets determine all other runs. Now~$T_i$ is nonzero only at~$k+C$ and~$k+v+C-1$. By~\eqref{mx:fall} these distinct positions sum to~$n$, or
+\begin{equation}\label{mx:earlyend}
+ C+v-1=m\,.
+\end{equation}
+Together with~$v+q=m+1$ this gives~$C=q$.
+
+\paragraph{The multiplicities of the two parts.}\label{M13}
+Suppose~$q>1$. We have~$v=2$, $m=q+1$, $a=b=C=q$ and~$B=q+2$. Put~$x_0=k-C=B-1$, $y_0=N-k-C$. At degree~$N-D$ the two runs of length~$C+1$ in~\eqref{mx:forced} contribute the pairs~$(x_0,y_0)$ and~$(y_0,x_0)$ before symmetrization, so they cancel. At degree~$N-D+1$, let
+\begin{equation*}
+ X=\{x_0+1,y_0\},\qquad Y=\{x_0,y_0+1\}\,,
+ \qquad Z_0=\{B+1,A+C\}\,,
+\end{equation*}
+each denoting the sum over both labellings. The full contributions to the left side of~\eqref{mx:two} at this degree are
+\begin{equation*}
+ \begin{array}{c|cc}
+ &\text{run of length }C+1&\text{noninitial run of length }C\\ \hline
+ w & 2X+Y &Y\\
+ f & -(X+2Y)&-Z_0
+ \end{array}
+\end{equation*}
+For a longer run, either moving the interval start or retaining one fewer initial singleton increases the first exponent by one. Moving the interval end is the sole way to increase the second exponent by one. For a shorter run the full interval and all~$C$ initial singletons are required. The last such run of~$w$ ends at~$n-q$, giving~$Y$, and the middle run of~$f$ starts at~$k+v$, giving~$\{k+v-C,N-k-v-C+1\}=Z_0$. The net pair difference is~$X-Z_0$. But~$X=\{B,A+C+1\}$ and~$Z_0\ne\{A,B+C+1\}$ since~$a>1$. This contradicts~\eqref{mx:pairs}.
+
+Hence~$q=C=b=1$, $B=3$, $v=m$ and~$A=m+2$. The words are
+\begin{equation*}
+ w=1011\,0^{m+1}10,\qquad f=1\,0^{m+1}10110\,.
+\end{equation*}
+Here~$r=4$ and~$\gamma=1$, so~$w$ is the positive ribbon. Reversing the corresponding compositions gives~$(2,A,1,2,1)$ and~$(2,1,2,A,1)$. This is Family~\ref{F5}.
+
+\begin{proof}[Proof of Proposition~\ref{M}]\phantomsection\label{proof:distinct}
+Given a solution, orient the words as in~\eqref{mx:orient}. By Lemma~\ref{M5} there are two cases. For~$k=K$, Section~\ref{sec:at-K} gives Family~\ref{F3} with~$d=0$ and positive term~$r_f$. For~$k=K-1$, Section~\ref{sec:before-K} gives Family~\ref{F5} with positive term~$r_w$. If we transposed the ribbons, applying~$\omega$ again preserves the order of the two terms and exchanges~$a$ and~$b$. We thus obtain Family~\ref{F4} with~$A=B+1$ and Family~\ref{F6}, respectively. Conversely, each listed pair has distinct end letters in each word and satisfies the identity by Section~\ref{sec:tools}.
+\end{proof}
+
+\section{Locating the central runs}\label{orient}
+
+We now consider words with equal end letters. If both words begin and end in~$1$, we transpose both ribbons and conjugate~$\nu$. Thus we may assume that both words begin and end in~$0$. We use the order~$w,f$ and the comparison pair~$w^0,f^0$ of Section~\ref{sec:G} for the resulting parameters.
+
+For this section put
+\begin{equation*}
+ e=A-B,\qquad q=K=B+C,\quad r=B+D,\quad s=A+C,\quad t=A+D\,.
+\end{equation*}
+We have~$q+t=r+s=N$ and
+\begin{equation}\label{or:target}
+ \chi_w-\chi_f=\chi_{w^0}-\chi_{f^0}=(-1)^{C+D+1}s_\nu\,.
+\end{equation}
+
+Coarsenings with two nonsingleton parts detect runs of ones up to reflection. We need to locate two runs simultaneously in each word.
+
+\begin{proposition}\label{C8}
+Suppose~$r_\alpha-r_\beta=s_\nu$ with~$\nu$ as in Theorem~\ref{B}. Let~$w,f$ be the two cut words, ordered as in~\eqref{or:target}. If both words begin and end in~$0$, then, up to independent reversal,
+\begin{equation*}
+ w=P1^D01^C Q,\qquad f=\widetilde P1^C01^D\widetilde Q\,,
+\end{equation*}
+where~$|P|=|\widetilde P|=B-1$ and~$|Q|=|\widetilde Q|=A-1$. Each of the four exterior blocks begins and ends in~$0$.
+\end{proposition}
+
+\paragraph{Reflection orbits of runs.}\label{C1}
+Write~$I_v(i,j)$ for the indicator that all letters of~$v$ in~$[i,j]$ are~$1$, with~$1\le i\le j\le N-1$. For a word~$v$ beginning and ending in~$0$, and~$2\le i\le j\le N-2$, we have
+\begin{equation}\label{or:interval}
+\begin{aligned}
+ &(-1)^{j-i+1}(1+\mathbf 1_{i=N-j})
+ [h_i h_{N-j}h_1^{j-i}]\chi_v\\
+ &\hspace{32mm}=I_v(i,j)+I_v(N-j,N-i)\,.
+\end{aligned}
+\end{equation}
+Indeed, in a coarsening with precisely two parts greater than one, those parts must be the first and last, since the original end parts are both at least two. For the order~$i,N-j$ the retained cuts are exactly~$i,i+1,\ldots,j$. Interchanging the two end parts reflects this interval. Equal end parts give only one coarsening, which explains the factor of two. The indicator is zero for intervals meeting~$1$ or~$N-1$.
+
+The indicator for a maximal run is
+\begin{equation*}
+ I_v(i,j)-I_v(i-1,j)-I_v(i,j+1)+I_v(i-1,j+1)\,.
+\end{equation*}
+Apply this operation to both sides of~\eqref{or:interval}. It recovers the number of maximal runs in each reflection orbit, with a factor of two for an interval fixed by reflection. Represent a run by (start, length). Reflecting a run~$(u,d)$ gives~$(N-u-d+1,d)$. The four runs of~$w^0,f^0$ lie in distinct orbits. Indeed, the two lengths differ, and for a fixed length the run starting at~$B$ cannot equal either the other run or its reflection, which starts at~$A$. By~\eqref{or:target} we may therefore choose the following two maximal runs in each word, reversing each word to place the first run at~$B$, as shown below.
+\begin{equation*}
+\begin{array}{c|cc}
+ &\text{first run}&\text{second run}\\ \hline
+ w &(B,D)&(r+1,C)\ \text{or}\ (A,C)\\
+ f &(B,C)&(q+1,D)\ \text{or}\ (A,D)\,.
+\end{array}
+\end{equation*}
+Call a choice \emph{standard} if the second run starts at~$r+1$ in~$w$ or~$q+1$ in~$f$, respectively. A coincidence of the two possible starts counts as standard. A nonstandard choice requires~$A\ge r+2$ in~$w$ or~$A\ge q+2$ in~$f$, since distinct maximal runs are separated by a zero.
+
+If both choices are standard, we have the runs of Proposition~\ref{C8}. To \hyperref[proof:alignment]{complete the proof}, we distinguish three further cases according to which second runs start at~$A$. In Section~\ref{sec:reverse-second} we also allow~$A=r+1$, where the first word already has its standard runs.
+
+\paragraph{Three labelled parts.}\label{C2}
+The two-part coefficients describe the sum of the two bits at each depth. To decide their order we will use the cubic coefficients. Put
+\begin{equation}\label{or:bits}
+ E_i=w_i+w'_i-f_i-f'_i
+ =\mathbf 1_{i=q}+\mathbf 1_{i=t}-\mathbf 1_{i=r}-\mathbf 1_{i=s}\,.
+\end{equation}
+We obtain this by comparing the two-part coarsenings in~\eqref{or:target}, doubling the coefficient when~$2i=N$. In particular~$E_r=-2$ if~$r=s$. Call a position ordinary if it lies outside~$\{q,r,s,t\}$. At ordinary positions set
+\begin{equation*}
+ a_i=w_i-f_i,\qquad b_i=w_i-f'_i\,.
+\end{equation*}
+Then~$a_{N-i}=-a_i,\ b_{N-i}=-b_i$ and~$a_ib_i=0$, since the two pairs of bits have the same sum.
+
+For any positions~$x,y$ define
+\begin{equation*}
+ T(x,y)=w_xw'_y+w_yw'_x-f_xf'_y-f_yf'_x\,,
+\end{equation*}
+and use~$T^0$ for the same expression in the comparison words. For positive integers~$x,y,z$ with~$x+y+z=N$,
+\begin{equation}\label{tri}
+ T(x,y)+T(y,z)+T(z,x)=T^0(x,y)+T^0(y,z)+T^0(z,x)\,.
+\end{equation}
+In a coarsening into three parts, the first and last lengths specify the two cuts. Summing over the six orders of three labelled lengths gives the cubic coefficient multiplied by the product of the multiplicity factorials. Thus~\eqref{tri} applies unchanged to repeated lengths. Its right side vanishes if all three lengths are less than~$A$, since both reversed comparison words begin in~$0^{A-1}$. It also vanishes if all three positions are ordinary, since~$w^0,f^0$ differ only at~$q,r$.
+
+For ordinary~$x,y$, direct substitution gives
+\begin{equation*}
+ T(x,y)=-J(x,y),\qquad J(x,y)=a_xb_y+b_xa_y\,.
+\end{equation*}
+At most one summand of~$J(x,y)$ is nonzero. If~$a_i=\delta\ne0$, then~$w_i=f'_i=(1+\delta)/2$ and~$w'_i=f_i=(1-\delta)/2$. If~$b_i=\delta\ne0$, then~$w_i=f_i=(1+\delta)/2$ and~$w'_i=f'_i=(1-\delta)/2$. In particular
+\begin{equation}\label{or:signs}
+ \begin{aligned}
+ J(x,y)=-1&\ \Longrightarrow\ f_x=f_y,\quad f'_x=f'_y,\\
+ J(x,y)=1&\ \Longrightarrow\ w'_x=w'_y\,.
+ \end{aligned}
+\end{equation}
+Finally, if~$i,j,i+j$ are ordinary, $i+j<N$, and~$a_ib_j\ne0$, then~$b_i=a_j=0$. Taking~$z=N-i-j$ in~\eqref{tri} yields
+\begin{equation}\label{move}
+ a_ib_j=a_ib_{i+j}+a_{i+j}b_j,\qquad
+ a_{i+j}=a_i\ \text{or}\ b_{i+j}=b_j\,.
+\end{equation}
+The second assertion uses~$a_{i+j}b_{i+j}=0$.
+
+\subsection{Reversing the second word}\label{sec:reverse-second}
+
+Suppose both second runs start at~$A$. We show that~$w$ already has its standard runs and that reversing~$f$ gives the other two.
+
+\paragraph{Restrictions from the cubic coefficients.}\label{C3}
+Separation of the two chosen runs in~$w$ gives~$e>D$, so~$q<r<A<s<t$. Maximality gives~$w_q=1,\ f_q=f_t=0,\ w_r=w_s=0,\ f_s=1$. Using~$E_q,E_r$ gives
+\begin{equation*}
+\begin{array}{c|cccc}
+ &q&r&s&t\\ \hline
+ w&1&0&0&0\\
+ f&0&0&1&0\,.
+\end{array}
+\end{equation*}
+
+For ordinary~$x,y$ with~$C<x,y<A$ and~$x+y=s$, the triple~$(r,x,y)$ gives
+\begin{equation*}
+ f_x+f_y+J(x,y)=0\,.
+\end{equation*}
+Indeed~$T(r,x)=-f_x$, and all three lengths are less than~$A$. By~\eqref{or:signs}, if~$J(x,y)=-1$, then~$f_x=f_y$ and~$f_x+f_y=1$, which is impossible. Hence~$f_x=f_y=0$. Now take~$\max(B,C+1)\le x\le q-1$, so~$f_x=1$ and~$y=s-x$ lies in~$[e+1,A-1]$. Thus~$y$ is exceptional. If~$y=r$, the triple~$(r,r,x)$ gives~$-2f_x=0$. Consequently~$s-x=q$ for every~$x$ in this nonempty range. Its size is~$\min(B-1,C)=1$, and at~$x=q-1$ we get~$e+1=q$. The possibility~$B=2$ would imply~$e=C+1\le D$. Thus~$C=1$ and~$e=B$.
+
+If~$e>D+1$, take~$x=B-1,\ y=r+1$. These are ordinary, $D<x,y<A$, and~$x+y=t$. The triple~$(q,x,y)$ gives
+\begin{equation*}
+ w'_x+w'_y-J(x,y)=0\,.
+\end{equation*}
+By~\eqref{or:signs} we get~$w'_x=w'_y=0$, whereas~$w'_y=w_A=1$. It follows that
+\begin{equation*}
+ C=1,\qquad D=B-1,\qquad A=2B,\qquad N=4B\,.
+\end{equation*}
+Now~$(q,r,B)$ gives~$w'_B-f_B=0$, so~$w'_B=f'_B=1$. In~$(s,B-1,B)$ the pair~$B-1,B$ contributes zero since~$a_B=b_B=0$. The sum for~$w,f$ is~$-f'_{B-1}-f'_B$, and the sum for the comparison pair is~$-f^0_{B-1}-f^0_B=-1$. Thus~$f'_{B-1}=0$. In~$w$ the second run starts at~$A=r+1$. In~$f'$ the cut at~$B$ is bounded by zeros at~$B-1,q$, and reflection of the run~$(A,D)$ supplies the run~$(q+1,D)$. Hence~$w,f'$ have the required standard runs.
+
+\subsection{The first word is in standard position}\label{sec:first-standard}
+
+Keep the standard runs of~$w$ fixed. We seek a standard pair of runs in either~$f$ or~$f^\prime$. The second selected run of~$f$ starts at~$A\ge q+2$, so~$e\ge C+2$. In particular~$q<A$. Reflecting the long run of~$f$ gives
+\begin{equation*}
+ f'_q=0,\qquad f'_{q+1}\cdots f'_{q+D+1}=1^D0\,.
+\end{equation*}
+Since~$w_q=1$ and~$f_q=0$, the equation~$E_q=1$ gives~$w'_q=0$. 
+
+\paragraph{Possible cuts before~$B$.}\label{C4}
+For positive integers~$x,y$ with~$x+y=q$, apply~\eqref{tri} to~$(x,y,t)$. The terms involving~$t$ contribute~$w_x+w_y$, while the comparison words have no cuts before~$B$. This gives
+\begin{equation}\label{eq:op-one}
+ w_x+w_y-J(x,y)=\mathbf 1_{x\ge B}+\mathbf 1_{y\ge B}\,.
+\end{equation}
+
+Suppose~$x<B$ and~$w_x=1$. If~$f_x=1$ as well, then~$a_x=0,\ b_x\in\{0,1\}$. For~$y\ge B$ we have~$w_y=f_y=1$, contradicting~\eqref{eq:op-one}. For~$y<B$, the bound~$b_xa_y\le w_y$ also gives a contradiction. Thus~$a_x=1,\ b_x=0$. Now~$y<B$ would require~$1+w_y=b_y\le w_y$. We conclude that~$x\le C,\ y\ge B$ and~$b_y=1$, so~$w'_y=f'_y=0$.
+
+Suppose instead that~$x<B$ and~$f_x=1$. By the preceding calculation and~$E_x=0$,
+\begin{equation*}
+ (w_x,f_x,w'_x,f'_x)=(0,1,1,0)\,.
+\end{equation*}
+Put~$k=q+x$. In~$(x,q,N-k)$ the three contributions are~$1,\ w_k,\ w'_k-f_k$, and the sum for the comparison pair is~$w^0_k$. Eliminating~$E_k$ gives
+\begin{equation*}
+ 1+f'_k=f^0_k+(f^0)'_k-(w^0)'_k=\ind_{x\le D}+\ind_{k=s}-\ind_{k=t}\,.
+\end{equation*}
+For~$x\le D$ we have~$f'_k=1$ by the reflected run of length~$D$. For~$x>D$ the first indicator vanishes. In either case~$k=s$, so~$x=e$. In particular~$y=q-e<B$, and~\eqref{eq:op-one} reduces to~$w_y+b_y=0$. Since~$b_y=w_y-f'_y$, we obtain~$w_y=f'_y=0$. Thus for either word~$v$,
+\begin{equation}\label{or:no-split}
+ i<B,\quad v_i=1\quad\Longrightarrow\quad v'_{q-i}=0\,.
+\end{equation}
+
+In the next two cases we use the common prefix~$U=0^{B-1}1^C$ of~$w^0,f^0$.
+
+\paragraph{When there is a cut before~$B$.}\label{C5}
+By~\eqref{eq:boundary} with~$j=q$, applying~$\partial_{h_{N-q}}$ to~$\chi_{w^0}-\chi_{f^0}$ gives~$-\chi_{U}$, of ordinary degree~$C+1$. Indeed both right ends of the comparison words have no cut through~$q$.
+
+If both words have cuts before~$B$, their first cuts from the left occur at~$u\le C$ and~$e>C$, respectively. By Lemma~\ref{B5} the first cut of~$w$ from the right is at~$e$. In~\eqref{eq:boundary} for~$\chi_w-\chi_f$ at~$j=q$, the only term with just one nonempty end comes from~$w_q=1$. Its degree is~$C+1+\sum_{i<B}w_i>C+1$. For a term with two nonempty ends of lengths~$i,j$, where~$i+j=q$,~\eqref{or:no-split} implies~$i\ge B,\ j\le C$. This rules out~$w$. For~$f$, the left part has degree at most~$i-B+2$, since the only cut before~$B$ is~$e$. The right part has degree at most~$j-1$, since~$f'_1=0$. The total is at most~$C+1$, so the highest term cannot cancel.
+
+If just one word has a cut before~$B$, let~$u<B$ be its first cut. By Lemma~\ref{B5} the end parts are~$u,B$ in opposite orders in the two words. Thus~$b_i=0$ for~$i\le u$. For~$u<k<q$ put~$j=k-u$. Assuming~$b_i=0$ for~$i<k$, the three ordinary positions~$(u,j,N-k)$ in~\eqref{tri} give
+\begin{equation*}
+ (a_u+a_j)b_k=0\,.
+\end{equation*}
+All nonzero~$a_i$ with~$i<q$ have the same sign, and~$a_u\ne0$. This proves~$b_i=0$ up to~$q-1$. The words~$w,f'$ now agree from both ends through~$q-1$, and at depth~$q$ only their left bits differ. Applying~\eqref{eq:boundary} at~$j=q$ gives~$\chi_{w_1\cdots w_{q-1}}=\chi_{U}$. Comparison of highest degrees shows that~$w$ has no cut before~$B$. Thus~$f'$ begins with~$U0$, followed by its maximal run~$(q+1,D)$, as desired.
+
+\paragraph{When neither word has a cut before~$B$.}\label{C6}
+Let~$m$ count the cuts outside the two selected runs in either word. The transposed ribbons have~$A+B-m$ rows. By Lemma~\ref{B3}, $A+B-m>A$ and thus~$m\le B-1$. If~$f_{q+1}\cdots f_{q+D+1}=1^D0$, these letters already give a standard second run. Otherwise let~$h$ be the first offset at which this comparison fails, and put~$k=q+h$. For~$h\le D$, the zero at~$A-1$ ensures~$k\le A-1$. For~$h=D+1$, all letters from~$q+1$ through~$k$ are ones, so~$k\le A-2$. The positions from~$q+1$ to~$k-1$ are outside the two selected runs of~$f$. Hence
+\begin{equation*}
+ h\le m+1\le B,\qquad N-2k=(A-k)+(D-h)>0\,.
+\end{equation*}
+
+For~$q<j\le k$ we have~$w_j=w^0_j,\ f'_j=f^0_j$ and~$(w^0)'_j=(f^0)'_j=0$, since~$k<A$. Equation~\eqref{or:bits} therefore gives~$w'_j=f_j$. Since~$w,f$ agree through~$q-1$ and~$w_q-f_q=1$, they also satisfy~$w'_i=f'_i$ for~$i\le q$ by~\eqref{or:bits}. Thus the reversed words agree through~$k-1$. Put~$\tau_x=w'_x=f'_x$ for~$1\le x\le h$. For~$x<h$, set~$j=q+x$. Here~$w_x=f_x=0$, and~\eqref{tri} on~$(x,q,N-j)$ reads
+\begin{equation}\label{or:tau}
+ w_j+\tau_x(1+w'_j-f'_j)=w^0_j\,.
+\end{equation}
+Since~$w'_j=f'_j=1$, this gives~$\tau_x=0$ for~$x<h$.
+
+\paragraph{Marking a part of length~$N-k$.}
+
+Let
+\begin{equation*}
+ V=w'_1\cdots w'_q=f'_1\cdots f'_q,\qquad
+ L_h=U01^{h-1},\qquad R_h=V1^{h-1},\qquad
+ \delta=f_k-f^0_k\,.
+\end{equation*}
+Thus~$\delta=-1$ for~$h\le D$, and~$\delta=1$ for~$h=D+1$. In~\eqref{eq:boundary} with~$j=k$, subtract the expression for~$w^0,f^0$ from that for~$w,f$. The contribution with only the left end nonempty is~$(f_k-f^0_k)\chi_{L_h}$, since the~$w$ terms agree. With only the right end nonempty it is~$(f'_k-w'_k)\chi_{R_h}=-\delta\chi_{R_h}$. For two nonempty ends of lengths~$i,j$ with~$i+j=k$, the contribution of~$w^0,f^0$ vanishes because both reversed words start with~$0^{A-1}$ and~$k<A$. In the actual pair, $i<B$ is impossible and~$i>q$ gives~$j<h$, where there is no right cut. For~$B\le i<q$, we have~$j\le q+h-B\le q$, and the two terms cancel. The remaining split~$i=q,\ j=h$ contributes~$+\tau_h h_h\chi_{U}$, as all earlier right bits vanish. Consequently
+\begin{equation}\label{eq:op-two}
+ \chi_{R_h}=\chi_{L_h}+\delta\tau_h h_h\chi_{U}\,.
+\end{equation}
+
+\paragraph{Offsets of at least two.}
+If~$h=2$, then~$D\ge2$ gives~$\delta=-1$. For~$\tau_2=1$ the highest term on the right would be~$2(-1)^{C+1}h_Bh_2h_1^C$, impossible for a single normalized ribbon. Hence~$\tau_2=0$ when~$h=2$, as also holds when~$h>2$ by~\eqref{or:tau}. For~$h>2$ the correction term has degree at most~$C+2<C+h$. Thus for every~$h\ge2$ the leading term gives~$R_h$ the multiset of parts~$\{B,2,1^{C+h-2}\}$. Its first two bits are zero, so the first part must be~$B\ge3$. The zero at position~$q$ immediately before the final~$h-1$ ones requires the part just before the last~$h-1$ unit parts to be~$2$. It follows that~$V=U0$, so~$f'$ is in standard position.
+
+\paragraph{Offset one.}
+We have~$\tau_1=0$ and~$\chi_{V}=\chi_{U0}$. Both end bits of~$V$ are zero, so the two nonunit parts~$B,2$ occupy the ends. Apart from~$V=U0$, this leaves~$B>2$ and~$V=01^C0^{B-1}$. In this case~$w'_2=f'_2=1$. Take~$j=q+2\le A$. The same three contributions in~$(2,q,N-j)$ as in~\eqref{or:tau} give~$w_j+1+w'_j-f'_j=w^0_j$. This calculation uses~$2<B,\ w'_q=f'_q=0$, and does not require agreement at~$q+1$. Since~$f'_j=1,\ w_j=w^0_j$, we obtain~$w'_j=0$. If~$j=A$ this contradicts~$w'_A=1$. Thus~$j<A,\ f_j=w'_j=0$, and~$N-2j=A-j+D-2>0$.
+
+We now apply~\eqref{eq:boundary} at~$j=q+2$. The differences from the comparison pair for a single nonempty end are~$-\chi_{U01}$ and~$+\chi_{V1}$, since the actual left bit~$f_j$ and the actual right bit~$w'_j$ vanish, while~$f'_{q+1}=1$. For two nonempty ends the split~$(q+1,1)$ contributes zero, since the rightmost bit is zero. For left lengths in~$[B,q-1]$ the right length is at most~$q$, so the two terms cancel. Only the split~$q,2$ remains. We obtain
+\begin{equation*}
+ \chi_{V1}=\chi_{U01}-h_2\chi_{U}\,,
+\end{equation*}
+the same impossible leading coefficient of absolute value two. 
+
+\subsection{The second word is in standard position}\label{sec:second-standard}
+
+The second selected run of~$w$ starts at~$A\ge r+2$. We shall find a run of length~$C$ at~$r+1$ in the same word.
+
+\paragraph{Reselecting the shorter run.}\label{C7}
+Since~$e\ge D+2$, we have~$q<r<A<s<t$. We know~$w_r=w_s=0,\ f_r=1$, whence~$f_s=0$. Putting~$z=w'_q=f'_q$, we obtain
+\begin{equation*}
+\begin{array}{c|cccc}
+ &q&r&s&t\\ \hline
+ w&1&0&0&z\\
+ f&0&1&0&z\,.
+\end{array}
+\end{equation*}
+For ordinary~$x,y$ with~$C<x,y<A$ and~$x+y=s$, the triple~$(r,x,y)$ gives
+\begin{equation}\label{po0}
+ f'_x+f'_y+J(x,y)=0\,.
+\end{equation}
+By~\eqref{or:signs}, $f'_x=f'_y=0$. If~$y=r$, the triple~$(r,r,x)$ gives~$-2f'_x=0$. Since~$f'_r=0$ is known and~$s-q=e$, this proves
+\begin{equation}\label{po1}
+ C<x<A,\quad x\notin\{q,r,e\}\quad\Longrightarrow\quad f'_x=0\,.
+\end{equation}
+
+\paragraph{The case $z=0$.}
+For ordinary~$D<x,y<A$ with~$x+y=t$, the triple~$(q,x,y)$ gives~$w'_x+w'_y-J(x,y)=0$. Again by~\eqref{or:signs} we obtain~$w'_x=w'_y=0$. For~$1\le i\le\min(C,e-D-1)$, put~$x=r+i,\ y=e-i$. These positions satisfy the same bounds and sum, but~$w'_x=w_{s-i}=1$, and~$x$ is ordinary. Thus~$y$ equals~$q$ or~$r$. If~$y=q$, the triple~$(q,q,x)$ gives~$2w'_x=0$. So~$e-i=r$ for every~$i$ in this nonempty range. It follows that~$e=r+1$ and, since~$e-D-1=B\ge2$, that~$C=1$.
+
+We now have~$A=q+r,\ N=A+e,\ w'_e=w_A=1,\ f_e=1$. If~$w_e=0$, then~$E_e=0$ gives~$f'_e=0$. Consequently~$a_e=-1$ and~$a_A=1,\ b_A=0$. By~\eqref{po1}, $f'_B=0$, giving~$b_B=1$. The positions~$e,B,e+B=A$ are ordinary, contradicting~\eqref{move}. Hence~$w_e=1$. Also~$f_{e+1}=0$ by maximality, since~$e+1=q+D+1$. We have~$f'_{e+1}=0$ by~\eqref{po1}, so~$E_{e+1}=0$ requires~$w_{e+1}=0$. Together with~$w_r=0$, this gives a maximal run of length~$C=1$ at~$r+1=e$ in~$w$.
+
+\paragraph{The case $z=1$.}
+All three lengths~$q,r,e$ are less than~$A$. In~\eqref{tri} their contributions are
+\begin{equation*}
+ -1,\qquad -f'_e,\qquad w_e+w'_e-f_e\,.
+\end{equation*}
+Thus~$E_e=1$, so~$e=q$. The labelled calculation includes both coincidences~$e=q$ and~$e=r$. We have~$q\ge D+2$ and~$B\ge D-C+2\ge3$. Take~$x=r+1,\ y=q-1$. They are ordinary, $D<x,y<A$, and~$x+y=t$. Now~$w'_x=w_{s-1}=1,\ f_x=1$. Equation~\eqref{po1} gives~$f'_x=f'_y=0$. It follows that~$w_x=0,\ a_x=-1$, while~$w_y=f_y=1$ gives~$a_y=0,\ b_y=1$. For ordinary~$i$, the displayed bits at~$q,t$ give~$T(q,i)=w'_i+w_i-f_i=f'_i$. Hence the triple~$(q,x,y)$ gives the contradiction
+\begin{equation*}
+ 0=f'_x+f'_y-J(x,y)=1\,.
+\end{equation*}
+
+\begin{proof}[Proof of Proposition~\ref{C8}]\phantomsection\label{proof:alignment}
+By~\eqref{or:interval} and the \hyperref[C1]{reflection argument}, we can place the first selected run of each word at~$B$. If both second runs are in standard position, the required blocks already occur. If both start at~$A$, we reverse~$f$ as in Section~\ref{sec:reverse-second}. If only~$w$ is in standard position, we obtain the required runs in~$f$ or~$f'$ by Section~\ref{sec:first-standard}. If only~$f$ is in standard position, we reselect the shorter run in~$w$ as in Section~\ref{sec:second-standard}. In each case the two central blocks start at~$B$ and have length~$C+D+1$. Since the words have length~$N-1$, the exterior lengths are~$B-1$ and~$A-1$. The exterior blocks begin and end in~$0$ by maximality of the runs and the end conditions.
+\end{proof}
+
+\section{Cuts outside the central runs}\label{sec:center}
+
+Fix the orientations and the exterior blocks of Proposition~\ref{C8}. A cubic coefficient suffices when the two words agree outside the central runs. To treat different exterior blocks we use a second matrix evaluation and compare the lengths of the zero runs.
+
+By Lemma~\ref{B3} the two words have the same number~$r$ of exterior cuts. Write~$e=A-B$. Replacing the four exterior blocks by strings of zeros gives~$w^0,f^0$. Removing the signs in~\eqref{or:target} gives
+\begin{equation}\label{eq:c-diff}
+ r_w-r_f=(-1)^r(r_{w^0}-r_{f^0})\,.
+\end{equation}
+
+We first determine when the two words have identical exterior blocks.
+
+\begin{lemma}\label{C9}
+We have~$(P,Q)=(\widetilde P,\widetilde Q)$ if and only if~$r\le1$.
+\end{lemma}
+\begin{proof}
+This is immediate for~$r=0$. When~$r=1$, a left cut leaves the right end row of length~$A$ intact. A right cut gives two end lengths strictly below~$A$. Thus the end lengths determine the side, and the end length on that side locates the cut. By Lemma~\ref{B5} the two words have the same unordered pair of end row lengths.
+
+Conversely, suppose the exterior blocks agree. Let~$X$ record their left cuts measured from the left and~$Y$ their right cuts measured from the right. Set~$u=B+C$, $v=B+D$, $s=A+C$ and~$t=A+D$. The words differ only at~$u,v$. Subtract the normalized difference for~$w^0,f^0$ from that for~$w,f$. In degree three only terms retaining a changed cut and an exterior cut remain, so
+\begin{equation*}
+ \sum_{x\in X}h_x(h_{u-x}h_t-h_{v-x}h_s)
+ +\sum_{y\in Y}h_y(h_u h_{t-y}-h_v h_{s-y})=0\,.
+\end{equation*}
+Only the positive summands indexed by~$X$ contain~$h_t$. Hence~$X=\varnothing$. Each remaining positive term must contain~$h_v$, and each negative term must contain~$h_u$. Thus every~$y\in Y$ belongs to~$\{v,e\}\cap\{u,e\}=\{e\}$. With~$Y=\varnothing$ we recover Family~\ref{F2}. With~$Y=\{e\}$ we have~$e\ge2$ and~$Q=0^{B-1}10^{e-1}$. Reversing both words gives Family~\ref{F4}, with the change of sign in~\eqref{eq:c-diff}.
+\end{proof}
+
+\subsection{A coefficient that detects zero runs}
+
+Remove the isolated zero between the central runs. Take the lengths of all other zero runs and add two to each of the two end lengths. By Lemmas~\ref{B3} and~\ref{B5}, the resulting multiset~$L$ is common to both words. Let~$n=|L|$. Each exterior run of ones separates two zero runs, so~$n$ is two plus the number of exterior runs of ones and~$n\le r+2$.
+
+Let~$i$ be the adjusted length of the first zero run in~$Q$ and~$j$ that of the last zero run in~$\widetilde P$. In particular, $i=A+1$ if~$Q$ is all zeros, and~$j=B+1$ if~$\widetilde P$ is all zeros. A single coefficient will distinguish these two occurrences in~$L$.
+
+\begin{lemma}\label{C10}
+With~$m=\min(i,j)$ we have
+\begin{equation*}
+ r+1\le n\le r+2,\qquad m=B+3-r-n,\qquad 0<|i-j|\le\max(2,e)\,.
+\end{equation*}
+If~$n=r+1$, then~$e=1$.
+\end{lemma}
+\begin{proof}
+Work in~$\mathbb Q(x)[[q]]$, where~$q$ is now an indeterminate. In~\eqref{rankone} take
+\begin{equation*}
+ M=\begin{pmatrix}0&1\\-1&x\end{pmatrix},\quad
+ T=\operatorname{diag}(z,q),\quad z=-1/(x+q),\quad
+ a=\begin{pmatrix}1\\x+q\end{pmatrix},\quad b=\begin{pmatrix}z\\1\end{pmatrix}\,.
+\end{equation*}
+Then~$M+T=ab^{\mathsf T}$. Let~$\psi$ be the character of Lemma~\ref{B3a} for these matrices. Since~$M_{11}=0$ and~$D>C$, the first nonzero terms of~$T^DMT^C$ and~$T^CMT^D$ are respectively~$z(0)^Dq^CE_{12}$ and~$-z(0)^Dq^CE_{21}$, where~$E_{ij}$ are the matrix units. To extract~$[q^C]$, we therefore evaluate all exterior factors at~$q=0$. Each exterior cut contributes~$z(0)E_{11}$.
+
+Define~$H_{-1}=0$, $H_0=1$ and~$H_k=xH_{k-1}-H_{k-2}$ for~$k\ge1$. Matrix multiplication gives, for~$g\ge1$ at~$q=0$,
+\begin{equation*}
+ M^g=\begin{pmatrix}-H_{g-2}&H_{g-1}\\-H_{g-1}&H_g\end{pmatrix},
+ \qquad b^{\mathsf T}M^g=z(0)(H_g,-H_{g+1}),\qquad M^ga=\begin{pmatrix}H_g\\H_{g+1}\end{pmatrix}\,.
+\end{equation*}
+An interior zero run normally contributes the entry~$-H_{g-2}$, and an end run uses the row or column vector in this display. This explains the addition of two at the ends. The central matrix unit selects the second coordinate on the right for~$w$ and on the left for~$f$. Thus the factor at~$i$ or~$j$ uses an index one higher. Keeping the signs, we obtain
+\begin{multline*}
+ [q^C]\psi(r_w-r_f)=(-1/x)^{D+r+1}(-1)^{n-2}\\
+ {}\times\left(H_{i-1}\prod_{g\in L\setminus\{i\}}H_{g-2}
+       -H_{j-1}\prod_{g\in L\setminus\{j\}}H_{g-2}\right).
+\end{multline*}
+Each deletion removes one occurrence. The recurrence gives
+\begin{equation*}
+ H_{i-1}H_{j-2}-H_{j-1}H_{i-2}
+ =\operatorname{sgn}(j-i)H_{|i-j|-1}
+\end{equation*}
+by reducing both indices until the smaller is one. For~$w^0,f^0$ we have~$(n,i,j)=(2,A+1,B+1)$, so the corresponding coefficient is nonzero. Hence~$i\ne j$. After deleting one copy of each of~$i,j$, no factor~$H_{-1}$ can remain. All other factors are monic. Comparing leading signs and then the polynomials in~\eqref{eq:c-diff} gives
+\begin{equation}\label{eq:c-product}
+ \operatorname{sgn}(i-j)=(-1)^n,\qquad
+ H_{|i-j|-1}\prod_{g\in L\setminus\{i,j\}} H_{g-2}=x^rH_{e-1}\,.
+\end{equation}
+
+For~$k\ge1$ the largest real root of~$H_k$ is~$2\cos(\pi/(k+1))$, since~$H_k(2\cos\theta)=\sin((k+1)\theta)/\sin\theta$. These largest roots strictly increase with~$k$. Successively identifying and cancelling the factor with largest root recovers the multiset of indices of all nonconstant factors. Since~$H_1=x$, we have~$r+\ind_{e>1}\le n-1$, and~$|i-j|\in\{1,2,e\}$. Finally~$\sum_{g\in L}g=A+B+2-r$. Equating degrees in~\eqref{eq:c-product} yields~$A+B+5-r-2n-2m=r+e-1$, as required.
+\end{proof}
+
+\subsection{Excluding two or more exterior cuts}
+
+Write~$\ell,s$ for the actual lengths of the two end runs of zeros and~$g$ for the longest interior zero-run length, including the isolated central zero. Their values, with~$\ell,s$ unordered, are common to the two words. We need two more consequences of coarsening, one in each orientation of the diagram.
+
+\begin{lemma}\label{C11}
+If~$r\ge2$, the multisets of unordered pairs of adjacent row lengths agree, and~$A\le\ell+s+1+g$.
+\end{lemma}
+\begin{proof}
+The number of rows exceeds~$\ell(\nu)$ by~$C+r\ge3$. The terms formed by merging just one adjacent pair must therefore cancel. From the original multiset and the merged one we recover the two deleted lengths, since their sum exceeds both. This proves the assertion about adjacent rows.
+
+For the conjugate target the third top-degree term in the proof of Lemma~\ref{B3} has monomial~$h_{D+B+1}h_{C+1}h_1^{A-2}$. Hence at least one transposed ribbon has a coarsening with two nonsingleton parts and~$A-2$ singletons. Let~$u,v,t$ count the singletons before, after and between the two nonsingleton parts, respectively. Then~$u+v+t=A-2$. In the transposed word the runs of cuts are precisely the reversed zero runs of the original word. The three groups of retained cuts have lengths~$u,v,t+1$ and are disjoint.
+
+If the middle group is contained in an interior run, then~$t+1\le g$ and~$u+v\le\ell+s$. If it lies in an end run, all three groups together use at most~$\ell+s$ cuts. In either case,
+\begin{equation*}
+ A-2=u+v+t\le\ell+s+g-1\,.\qedhere
+\end{equation*}
+\end{proof}
+
+We finish by comparing the two distinguished zero runs with the end runs. If either distinguished run reaches the end, the sign in~\eqref{eq:c-product} is important.
+
+\begin{proposition}\label{C12}
+There is at most one exterior cut in each word.
+\end{proposition}
+\begin{proof}
+Suppose~$r\ge2$. By Lemma~\ref{C10}, $m=B+3-r-n\le B-2$.
+
+\emph{Case 1. One of~$Q,\widetilde P$ consists of zeros.}
+If~$Q$ consists of zeros, then~$i=A+1$, so~$i-m\ge e+3$, contrary to Lemma~\ref{C10}. Suppose~$\widetilde P$ consists of zeros. Then~$j=B+1$ and~$j-i=r+n-2\ge3$. By~\eqref{eq:c-product}, $j-i=e$ and all~$r$ factors~$H_1$ must come from the remaining~$n-2$ runs. Thus~$n=r+2$, each remaining adjusted length is three, and all exterior cuts are isolated. The sign gives odd~$n$, so~$r\ge3$, $i=B+1-2r$ and~$B\ge6$. The end runs have lengths~$B-1,1$. Each ribbon has a unique row of length~$B$.
+
+If~$P$ contains a cut, the row of length~$B$ in~$w$ comes last. Its neighbour has length four, or~$i+1$ if~$Q$ contains exactly one cut. In the latter case~$P$ contains~$r-1$ cuts, so~$B-1=1+4(r-1)$ and~$i+1=2r$. In~$f$ the row of length~$B$ comes first and its neighbour has length one or two. This contradicts Lemma~\ref{C11}.
+
+If~$P$ also consists of zeros, comparison of the neighbours of the two rows of length~$B$ gives~$C\ge2$, since~$D\ge2$. Both central runs now have singleton rows between their cuts, and the exterior cuts are isolated. Let~$i'$ be the length of the first zero run in~$\widetilde Q$. Among adjacent pairs with exactly one singleton, the multisets of lengths of the other row are
+\begin{equation*}
+ \{B,2,2,i+1\}\quad\text{in }w,\qquad
+ \{B,2,2,i'+1\}\quad\text{in }f\,.
+\end{equation*}
+By Lemma~\ref{C11}, $i'=i$. All other internal zero runs of the exterior blocks have length three, so~$\widetilde Q=Q$. By Lemma~\ref{C9} we obtain~$r\le1$.
+
+\emph{Case 2. Both distinguished runs are interior.}
+The block~$\widetilde Q$ contains a cut, since otherwise~$f$ would have an end zero run of length~$A-1$ and~$w$ would have none. In~\eqref{eq:c-product} we can retain both end factors~$H_\ell,H_s$. Indeed, after deleting the common pair of end lengths from~$L$, both distinct values~$i,j$ still occur, by their interior occurrences in~$w,f$, respectively. Each remaining interior length is at most~$\max(3,e+1)$, so
+\begin{equation*}
+ g\le\max\{m+\max(2,e),e+1,3\}=m+\max(2,e)\,.
+\end{equation*}
+
+If~$\ell=s=1$ and~$r=2$, the cuts at depth two on each side exhaust the exterior cuts, contrary to Lemma~\ref{C9}. For~$\ell=s=1$ and~$r\ge3$, Lemma~\ref{C11} gives~$A-3\le g$, whence
+\begin{equation*}
+ 7\le2r+1\le r+n\le6+\max(2,e)-e\,.
+\end{equation*}
+Thus~$r=3$, $n=4$, $e=1$. By~\eqref{eq:c-product}, $\{i,j\}=\{B-4,B-2\}$, and~$j\le B-3$ gives~$i=B-2$, $j=B-4$. Now~$B\ge5$, so each of the four blocks contains a cut. Since~$n=4$, each block contains one run of ones. Counting positions in~$Q$ and~$\widetilde P$ gives one cut in~$Q$ and two in~$\widetilde P$. Since both end lengths are one, it follows that
+\begin{equation*}
+ P=\widetilde P=0110^{B-4},\qquad
+ Q=\widetilde Q=0^{A-3}10\,.
+\end{equation*}
+This contradicts Lemma~\ref{C9}.
+
+Finally suppose an end length exceeds one. The two factors~$H_\ell,H_s$ in~\eqref{eq:c-product} then have indices~$1,e-1$ with~$e\ge3$. We have~$n=r+2$, and all~$n-1$ factors on the left are nonconstant. In particular~$|i-j|=2$, since the unique~$H_{e-1}$ is already at an end. Hence~$g\le m+2$. By Lemma~\ref{C11},
+\begin{equation*}
+ B+e\le e+1+m+2,\qquad m=B+1-2r\,,
+\end{equation*}
+so~$r=2$. The sign in~\eqref{eq:c-product} gives~$i=B-1$, $j=B-3$.
+
+The second word has one cut in each exterior block. Its end lengths from left to right are~$1,e-1$, since~$|\widetilde P|=B-1$ and~$j=B-3$. If~$P$ contains a cut, the right block~$Q$ starts with~$B-1$ zeros and ends with~$e-1$ zeros. Thus
+\begin{equation*}
+ P=\widetilde P=010^{B-3},\qquad Q=\widetilde Q=0^{B-1}10^{e-1}\,,
+\end{equation*}
+contrary to Lemma~\ref{C9}. If~$P$ has no cut, then~$B-1=e-1$ and~$A=2B$. In this case
+\begin{equation*}
+ \widetilde Q=0^{B-1}10^{B-1},\qquad Q=0^{B-1}10^{B-3}10\,.
+\end{equation*}
+Only the second ribbon has adjacent rows of lengths~$(B,B)$, contrary to Lemma~\ref{C11}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{B}]\phantomsection\label{bfinish}
+Suppose~$r_\alpha-r_\beta=s_\nu$. By Lemma~\ref{B5} the two cut words have the same unordered pair of end letters. If these letters differ, Proposition~\ref{M} gives the classification.
+
+\phantomsection\label{C}Suppose both words begin and end in~$0$. By Proposition~\ref{C8} we may align their central runs. By Proposition~\ref{C12} there is at most one exterior cut in each word. The proof of Lemma~\ref{C9} then gives Family~\ref{F2} when there is no exterior cut and Family~\ref{F4} with~$A-B\ge2$ when there is one. If both words begin and end in~$1$, we apply this classification to the transposed ribbons and~$\nu'$. Transposing back gives Family~\ref{F1} and Family~\ref{F3} with~$d\ge1$, respectively.
+
+The identities in Section~\ref{sec:tools} fix the order of the two ribbons in each family and prove the converse.
+\end{proof}
+
+\begin{thebibliography}{9}\raggedright
+\addcontentsline{toc}{section}{References}
+
+\bibitem{GK}
+I.~M. Gelfand, D. Krob, A. Lascoux, B. Leclerc, V.~S. Retakh and J.-Y. Thibon,
+\emph{Noncommutative symmetric functions},
+Adv. Math. \textbf{112} (1995), 218--348.
+\href{https://arxiv.org/pdf/hep-th/9407124\#page=22}{arXiv:hep-th/9407124}.
+
+\bibitem{Pinned}
+J. Shields, \emph{Testing ribbon Schur equivalence with a pinned gap},
+Zenodo preprint (2026). \doi{10.5281/zenodo.25297476}.
+
+\bibitem{Op}
+J. Shields, \emph{Ribbon Schur equivalence by operator descent},
+Zenodo preprint (2026). \doi{10.5281/zenodo.25337259}.
+
+\bibitem{Tom}
+F. Tom, \emph{Classifying the near-equality of ribbon Schur functions},
+European J. Combin. \textbf{90} (2020), 103197.
+\doi{10.1016/j.ejc.2020.103197}.
+Numbering follows \href{https://arxiv.org/pdf/1810.00533v2\#page=22}{arXiv:1810.00533v2}.
+
+\bibitem{SM}
+J. Shields, \emph{A proof of ribbon Schur equivalence by mixed derivatives},
+Zenodo preprint (2026). \doi{10.5281/zenodo.25154712}.
+
+\bibitem{ST}
+J. Shields, \emph{Short coarsenings determine ribbon Schur equivalence},
+Zenodo preprint (2026). \doi{10.5281/zenodo.23644544}.
+\end{thebibliography}
+\end{document}
