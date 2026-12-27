@@ -2,35 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Differences of ribbon Schur functions and the Durfee rank</title>
-<style>
-body{max-width:42rem;margin:6vh auto;padding:0 1.4rem 3rem;font:1.13rem/1.58 Georgia,serif;color:#212b36}
-h1,h2{line-height:1.16;font-weight:normal}h1{font-size:2.25rem;margin:.4em 0}h2{font-size:1.5rem;margin:1.45em 0 .3em}
-a{color:#184f85;text-underline-offset:.18em}a:hover{color:#883c16}
-nav{border-block:1px solid #c4d2e0;padding:.8em 0;display:flex;flex-wrap:wrap;gap:.55em 1.4em}
-nav,small{font:1rem/1.5 system-ui,sans-serif}li{margin:.4em 0}ul{padding-left:1.3em}p{margin:.65em 0}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <main>
-<small>Foster Tom’s Conjecture 4.1 &nbsp;·&nbsp; Lean 4</small>
+<header>
+<small>Foster Tom’s Conjecture 4.1 &nbsp; · &nbsp; Lean 4 &nbsp; · &nbsp; <a href="CHANGELOG.html">Review copy 1.0.0-rc.1</a></small>
 <h1>Differences of ribbon Schur functions and the Durfee rank</h1>
-<nav>
+<nav aria-label="Project">
 <a href="paper.pdf">Paper</a>
 <a href="blueprint/">Blueprint</a>
 <a href="blueprint/dep_graph_document.html">Dependency graph</a>
 <a href="docs/Tom41/Main.html">Lean declarations</a>
 </nav>
-<p>When is the difference of two ribbon Schur functions a single Schur function? Theorem A bounds the Durfee rank by two. Theorem B classifies the six families outside the ranges treated by Tom.</p>
+</header>
+<p>When is the difference of two ribbon Schur functions a single Schur function? Theorem A bounds the Durfee rank by two. Theorem B classifies the six families outside the ranges treated by <a href="https://doi.org/10.1016/j.ejc.2020.103197">Foster Tom</a>.</p>
 <h2>Read the proof</h2>
-<p>Begin with the <a href="blueprint/sect0001.html">tableau definitions and the six families</a> or go to <a href="blueprint/sect0008.html">the classification</a>. In the dependency graph, select a node for its statement and links to Lean. A <a href="blueprint.pdf">printable blueprint</a> is also available.</p>
+<p>Begin with the <a href="blueprint/sect0001.html">tableau definitions and the six families</a> or go to <a href="blueprint/sect0008.html">the classification</a>. In the <a href="blueprint/dep_graph_document.html">dependency graph</a>, select node <strong>41</strong> to read the conjecture and follow its Lean links.</p>
+<p><a href="blueprint.pdf">Printable blueprint</a> &nbsp;·&nbsp; <a href="docs/Tom41/Main.html#Tom41.conjecture41">Formal statement</a> &nbsp;·&nbsp; <a href="https://github.com/QqdXlxx/ribbon-schur-classification#paper-to-lean">Paper-to-Lean index</a></p>
 <h2>Compare the dependencies</h2>
 <ul>
-<li><a href="graphs/proofs.svg">References in proofs</a> and <a href="graphs/citations.svg">all references</a> come from the manuscript. Four statements refer to Theorem B for its parameters.</li>
+<li><a href="graphs/proofs.svg">References in proofs</a> and <a href="graphs/citations.svg">all references</a> come from the manuscript. Four statements cite Theorem B for its parameters.</li>
 <li><a href="graphs/conjecture41.svg">Lean proof dependencies</a> show three levels below the conjecture. The <a href="graphs/lean.json">full graph</a> records both statement and proof dependencies.</li>
 </ul>
-<p><a href="https://github.com/QqdXlxx/ribbon-schur-classification#paper-to-lean">Paper-to-Lean index on GitHub</a> &nbsp;·&nbsp; <a href="https://doi.org/10.1016/j.ejc.2020.103197">Tom’s article</a></p>
+<h2>How to cite this work</h2>
+<p>The <a href="CITATION.bib" download>BibTeX file</a> contains separate entries for the research draft and the Lean formalization. The <a href="CITATION.cff" download>software citation</a> uses the project name.</p>
+<h2>Acknowledgements</h2>
+<p>The guide uses <a href="https://github.com/PatrickMassot/leanblueprint">Lean Blueprint</a> and adapts the templates and build workflow of the <a href="https://github.com/teorth/pfr">PFR project</a>. The comparisons use <a href="https://github.com/PierreSenellart/proofgraph">proofgraph</a> and <a href="https://github.com/PierreSenellart/result-graph">result-graph</a>.</p>
+<h2>Use of generative AI</h2>
+<p>OpenAI GPT-6.3</p>
+<footer><a href="LICENSING.html">Rights and proposed license</a> &nbsp;·&nbsp; <a href="THIRD_PARTY.html">Third-party notices</a> &nbsp;·&nbsp; <a href="https://github.com/QqdXlxx/ribbon-schur-classification">GitHub</a></footer>
 </main>
 </body>
 </html>

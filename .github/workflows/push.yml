@@ -1,26 +1,32 @@
-# Adapted from teorth/pfr. The site stays in private Actions artifacts.
+# Adapted from teorth/pfr. Ordinary builds never deploy the site.
 name: Build Lean project
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: Publish the checked site from public main to GitHub Pages
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build project
+    name: Check proofs and build site
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - name: Checkout project
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Build Lean
-        uses: leanprover/lean-action@f807b338d95de7813c5c50d018f1c23c9b93b4ec
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
         with:
           use-mathlib-cache: "false"
       - name: Install the blueprint tools
@@ -33,13 +39,55 @@ jobs:
       - name: Build the manuscript, check declarations and generate the site
         run: |
           source .venv/bin/activate
-          (cd paper && latexmk -pdf -halt-on-error -interaction=nonstopmode paper.tex)
           bash website/build.sh
-      - name: Save the site for repository readers
+      - name: Upload a review copy for repository readers
         if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ribbon-schur-site
           path: site/
           retention-days: 7
           if-no-files-found: error
+      - name: Package the explicitly requested public deployment
+        id: pages
+        if: >-
+          github.event_name == 'workflow_dispatch' && inputs.publish_pages == true &&
+          github.repository == 'QqdXlxx/ribbon-schur-classification' &&
+          github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/
+    outputs:
+      pages_packaged: ${{ steps.pages.outcome }}
+
+  deploy:
+    name: Publish GitHub Pages
+    needs: build
+    if: >-
+      needs.build.outputs.pages_packaged == 'success' &&
+      github.event_name == 'workflow_dispatch' && inputs.publish_pages == true &&
+      github.repository == 'QqdXlxx/ribbon-schur-classification' &&
+      github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Recheck visibility, Pages configuration and current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = public
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Deploy the reviewed build
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

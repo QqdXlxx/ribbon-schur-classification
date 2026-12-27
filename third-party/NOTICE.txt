@@ -1,0 +1,163 @@
+Third-party notices for the ribbon Schur project
+================================================
+
+See THIRD_PARTY.md for the components, versions, source links and changes.
+These notices credit the upstream components.
+
+Lean Blueprint 0.0.20 and plastexdepgraph 0.0.5
+------------------------------------------------
+Both upstream NOTICE files contain the same text.
+
+Copyright 2020-2024, Patrick Massot
+
+Browser assets
+--------------
+The following notices appear in the distributed JavaScript files.
+The license texts for each component accompany this file.
+
+d3.min.js (D3 5.15.0)
+Copyright 2019 Mike Bostock
+
+jquery.min.js (jQuery 1.11.1)
+(c) 2005, 2014 jQuery Foundation, Inc.
+
+svgxuse.js (svgxuse 1.1.20)
+Copyright (c) 2016 IcoMoon.io
+
+tex-svg-full.js (MathJax 3.2.2), mhchem extension
+Copyright (c) 2015-2021 Martin Hensel
+
+IcoMoon Free icons by IcoMoon (https://icomoon.io/)
+Used under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+The plasTeX theme collects and scales icons into an SVG sprite.
+https://github.com/Keyamoon/IcoMoon-Free
+
+Generated API documentation
+---------------------------
+The following copyright lines come from the source headers of doc-gen4
+and the Lean libraries whose documentation appears alongside this project.
+Repeated lines are listed once per group.
+
+doc-gen4 v4.36.0
+Copyright (c) 2021 Henrik Böving. All rights reserved.
+Copyright (c) 2021 Wojciech Nawrocki. All rights reserved.
+Copyright (c) 2022 Henrik Böving. All rights reserved.
+Copyright (c) 2023 Jeremy Salwen. All rights reserved.
+Copyright (c) 2025 Anne Baanen. All rights reserved.
+Copyright (c) 2026 Lean FRO, LLC. All rights reserved.
+
+Lean v4.36.0 (Init, Lean, Std and Lake)
+Copyright (c) 2014 Floris van Doorn (c) 2016 Microsoft Corporation. All rights reserved.
+Copyright (c) 2014 Jeremy Avigad. All rights reserved.
+Copyright (c) 2014 Mario Carneiro. All rights reserved.
+Copyright (c) 2014 Microsoft Corporation. All rights reserved.
+Copyright (c) 2014 Parikshit Khanna. All rights reserved.
+Copyright (c) 2015 Microsoft Corporation. All rights reserved.
+Copyright (c) 2016 Jeremy Avigad. All rights reserved.
+Copyright (c) 2016 Microsoft Corporation. All rights reserved.
+Copyright (c) 2017 Johannes Hölzl. All rights reserved.
+Copyright (c) 2017 Mario Carneiro. All rights reserved.
+Copyright (c) 2017 Microsoft Corporation. All rights reserved.
+Copyright (c) 2018 Johannes Hölzl, David Renshaw. All rights reserved.
+Copyright (c) 2018 Mario Carneiro. All rights reserved.
+Copyright (c) 2018 Microsoft Corporation. All rights reserved.
+Copyright (c) 2019 Gabriel Ebner. All rights reserved.
+Copyright (c) 2019 Microsoft Corporation. All rights reserved.
+Copyright (c) 2019 Paul-Nicolas Madelaine. All rights reserved.
+Copyright (c) 2019 Sebastian Ullrich. All rights reserved.
+Copyright (c) 2019-2025 Microsoft Corporation. All rights reserved.
+Copyright (c) 2020 Floris van Doorn. All rights reserved.
+Copyright (c) 2020 Marc Huisinga. All rights reserved.
+Copyright (c) 2020 Microsoft Corporation. All rights reserved.
+Copyright (c) 2020 Sebastian Ullrich. All rights reserved.
+Copyright (c) 2020 Wojciech Nawrocki. All rights reserved.
+Copyright (c) 2021 Eric Rodriguez. All rights reserved.
+Copyright (c) 2021 Floris van Doorn. All rights reserved.
+Copyright (c) 2021 Gabriel Ebner. All rights reserved.
+Copyright (c) 2021 Joscha Mennicken. All rights reserved.
+Copyright (c) 2021 Kim Morrison. All rights reserved.
+Copyright (c) 2021 Mac Malone. All rights reserved.
+Copyright (c) 2021 Mario Carneiro. All rights reserved.
+Copyright (c) 2021 Microsoft Corporation. All rights reserved.
+Copyright (c) 2021 Sebastian Ullrich. All rights reserved.
+Copyright (c) 2021 Wojciech Nawrocki. All rights reserved.
+Copyright (c) 2021-2023 Gabriel Ebner and Lean FRO. All rights reserved.
+Copyright (c) 2021-2024 Gabriel Ebner and Lean FRO. All rights reserved.
+Copyright (c) 2022 E.W.Ayers. All rights reserved.
+Copyright (c) 2022 Gabriel Ebner. All rights reserved.
+Copyright (c) 2022 Henrik Böving. All rights reserved.
+Copyright (c) 2022 Joscha Mennicken. All rights reserved.
+Copyright (c) 2022 Kim Morrison. All rights reserved.
+Copyright (c) 2022 Lars König. All rights reserved.
+Copyright (c) 2022 Mac Malone. All rights reserved.
+Copyright (c) 2022 Mario Carneiro. All rights reserved.
+Copyright (c) 2022 Microsoft Corporation. All rights reserved.
+Copyright (c) 2022 Newell Jensen. All rights reserved.
+Copyright (c) 2022 Sebastian Ullrich. All rights reserved.
+Copyright (c) 2022 Siddhartha Gadgil. All rights reserved.
+Copyright (c) 2022 Wojciech Nawrocki. All rights reserved.
+Copyright (c) 2023 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Copyright (c) 2023 F. G. Dorais. No rights reserved.
+Copyright (c) 2023 Floris van Doorn. All rights reserved.
+Copyright (c) 2023 François G. Dorais. All rights reserved.
+Copyright (c) 2023 Kim Morrison. All rights reserved.
+Copyright (c) 2023 Kyle Miller. All rights reserved.
+Copyright (c) 2023 Lean FRO, LLC. All rights reserved.
+Copyright (c) 2023 Lean FRO. All rights reserved.
+Copyright (c) 2023 Leonardo de Moura. All rights reserved.
+Copyright (c) 2023 Mac Malone. All rights reserved.
+Copyright (c) 2023 Mario Carneiro. All rights reserved.
+Copyright (c) 2023 Microsoft Corporation. All rights reserved.
+Copyright (c) 2023 Miyahara Kō. All rights reserved.
+Copyright (c) 2023 Siddharth Bhat. All rights reserved.
+Copyright (c) 2023 Wojciech Nawrocki. All rights reserved.
+Copyright (c) 2023-2025 Lean FRO LLC. All rights reserved.
+Copyright (c) 2023-2025 Lean FRO, LLC. All rights reserved.
+Copyright (c) 2024 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Copyright (c) 2024 François G. Dorais. All rights reserved.
+Copyright (c) 2024 Kim Morrison. All rights reserved.
+Copyright (c) 2024 Lean FRO All rights reserved.
+Copyright (c) 2024 Lean FRO, LLC. All Rights Reserved.
+Copyright (c) 2024 Lean FRO, LLC. All rights reserved.
+Copyright (c) 2024 Lean FRO, LLC. or its affiliates. All Rights Reserved.
+Copyright (c) 2024 Lean FRO. All Rights Reserved.
+Copyright (c) 2024 Lean FRO. All rights reserved.
+Copyright (c) 2024 Mac Malone. All rights reserved.
+Copyright (c) 2024 Mario Carneiro. All rights reserved.
+Copyright (c) 2024 Matthew Robert Ballard. All rights reserved.
+Copyright (c) 2024 Shreyas Srinivas. All rights reserved.
+Copyright (c) 2024 University of Cambridge. All rights reserved.
+Copyright (c) 2024-2025 Lean FRO, LLC. All rights reserved.
+Copyright (c) 2025 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Copyright (c) 2025 Lars König. All rights reserved.
+Copyright (c) 2025 Lean FRO LLC. All rights reserved.
+Copyright (c) 2025 Lean FRO, LLC All rights reserved.
+Copyright (c) 2025 Lean FRO, LLC. All rights reserved.
+Copyright (c) 2025 Lean FRO, LLC. or its affiliates. All Rights Reserved.
+Copyright (c) 2025 Lean FRO. All rights reserved.
+Copyright (c) 2025 Mac Malone. All rights reserved.
+Copyright (c) 2025 Microsoft Corporation. All rights reserved.
+Copyright (c) 2025 Quang Dao. All rights reserved.
+Copyright (c) 2025 Robin Arnez, LLC. All rights reserved.
+Copyright (c) 2025 Robin Arnez. All Rights Reserved.
+Copyright (c) 2025 Robin Arnez. All rights reserved.
+Copyright (c) 2025 Thomas R. Murrills. All rights reserved.
+Copyright (c) 2025 Tobias Grosser. All rights reserved.
+Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Copyright (c) 2026 Andres Erbsen. All rights reserved.
+Copyright (c) 2026 Gaëtan Serré. All rights reserved.
+Copyright (c) 2026 George Rennie. All rights reserved.
+Copyright (c) 2026 Lean FRO LLC or its affiliates. All Rights Reserved.
+Copyright (c) 2026 Lean FRO LLC. All rights reserved.
+Copyright (c) 2026 Lean FRO, LLC. All Rights Reserved.
+Copyright (c) 2026 Lean FRO, LLC. All rights reserved.
+Copyright (c) 2026 Lean FRO. All Rights Reserved.
+Copyright (c) 2026 Lean FRO. All rights reserved.
+Copyright (c) 2026 Mac Malone. All rights reserved.
+Copyright (c) 2026 Moritz Roos. All rights reserved.
+Copyright (c) 2026 Thomas Murrils. All rights reserved.
+Copyright (c) 2026 Thomas R. Murrills. All rights reserved.
+Copyright (c) 2026 University of Cambridge. All rights reserved.
+Copyright (c) Leonardo de Moura. All rights reserved.
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.

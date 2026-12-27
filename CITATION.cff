@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "This citation identifies the software and proof blueprint. For the research draft, use the separate entry in CITATION.bib."
+type: software
+authors:
+  - name: "ribbon-schur-classification"
+title: "Differences of ribbon Schur functions and the Durfee rank: Lean formalization and blueprint"
+version: "1.0.0-rc.1"
+repository-code: "https://github.com/QqdXlxx/ribbon-schur-classification"
+keywords:
+  - "ribbon Schur functions"
+  - "algebraic combinatorics"
+  - "Lean 4"

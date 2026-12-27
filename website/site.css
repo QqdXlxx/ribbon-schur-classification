@@ -1,0 +1,17 @@
+:root {color:#212b36; background:#fff; font:1.125rem/1.55 Georgia,serif}
+body {max-width:42rem; margin:5vh auto; padding:0 1.3rem 2rem}
+h1,h2,h3 {font-weight:normal; line-height:1.15; text-wrap:balance}
+h1 {font-size:clamp(1.8rem,4vw,2.35rem); margin:.42em 0 .55em; letter-spacing:-.015em}
+h2 {font-size:1.42rem; margin:1.25em 0 .3em}
+a {color:#184f85; text-underline-offset:.15em; overflow-wrap:anywhere}
+a:hover {color:#883c16}
+nav {border-block:1px solid #c4d2e0; padding:.8em 0; display:flex; flex-wrap:wrap; gap:.45em 1.55em}
+nav,footer,small {font:.88rem/1.55 system-ui,sans-serif}
+small {color:#566377}
+footer {margin-top:2rem; padding:1rem 0; border-top:1px solid #c4d2e0}
+li {margin:.4em 0}
+ul {padding-left:1.25em}
+p {margin:.7em 0}
+table {border-collapse:collapse; text-align:left; font-size:.9rem; overflow-wrap:anywhere}
+th,td {border-bottom:1px solid #c4d2e0; padding:.5rem .65rem .5rem 0; vertical-align:top}
+code {font-size:.9em}

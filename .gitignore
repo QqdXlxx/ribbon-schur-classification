@@ -10,3 +10,5 @@
 
 /.venv/
 /site/
+
+/website/__pycache__/

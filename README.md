@@ -4,6 +4,8 @@
 
 [Paper](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Blueprint](blueprint/src/chapter/main.tex) · [Lean proof](Tom41/Main.lean#L40) · [Statement checks](Check.lean) · [Paper to Lean](#paper-to-lean)
 
+**Research draft** · [Review copy 1.0.0-rc.1](CHANGELOG.md) · [Citation](#citation) · [Rights and licensing](LICENSING.md)
+
 When is the difference of two ribbon Schur functions a single Schur function?
 
 $$r_\alpha-r_\beta=s_\nu$$
@@ -51,7 +53,7 @@ bash website/build.sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-The script runs `leanblueprint all`, generates both comparison graphs and builds the API documentation with doc-gen4. The first build downloads pinned tools and also generates the Lean standard library documentation. To rebuild just the manuscript, run `(cd paper && latexmk -pdf -halt-on-error paper.tex)`.
+The script builds the paper, runs `leanblueprint all`, generates the comparison graphs and builds the API documentation with doc-gen4. The first build downloads pinned tools and also generates the Lean standard library documentation. The assembled site uses local scripts and fonts. Graphviz lays out the diagram at build time. The browser provides zoom, pan and links to the corresponding Lean declarations. To rebuild just the manuscript, run `(cd paper && latexmk -pdf -halt-on-error paper.tex)`.
 
 | View | How to interpret it |
 | --- | --- |
@@ -59,7 +61,25 @@ The script runs `leanblueprint all`, generates both comparison graphs and builds
 | [proofgraph](https://github.com/PierreSenellart/proofgraph) | Two scans of the manuscript separate references in proofs from all references. Four statements cite Theorem B only for its parameters. |
 | [result-graph](https://github.com/PierreSenellart/result-graph) | The full JSON records statement and proof dependencies extracted from Lean. The SVG shows three levels of proof dependencies below `Tom41.conjecture41`. |
 
-The blueprint templates and build workflow are adapted from [teorth/pfr at 79bcbdf](https://github.com/teorth/pfr/tree/79bcbdfb44809fefe22a9f9487793d5e588838ba) under the [upstream Apache 2.0 license](blueprint/PFR-LICENSE). This copy uses the ribbon Schur manuscript, local documentation links and private build artifacts in place of a public Pages deployment. The upstream license applies to the reused material.
+## Citation
+
+[CITATION.bib](CITATION.bib) provides separate entries for the research draft and the software. Cite the manuscript by title. [CITATION.cff](CITATION.cff) identifies the software by its project name. Version 1.0.0-rc.1 is a review copy.
+
+## Acknowledgements
+
+The interactive guide uses Patrick Massot’s [Lean Blueprint](https://github.com/PatrickMassot/leanblueprint). The blueprint templates and build workflow are adapted from the [PFR project](https://github.com/teorth/pfr/tree/79bcbdfb44809fefe22a9f9487793d5e588838ba). Pierre Senellart’s [proofgraph](https://github.com/PierreSenellart/proofgraph) and [result-graph](https://github.com/PierreSenellart/result-graph) provide the manuscript and Lean dependency graphs.
+
+## Use of generative AI
+
+OpenAI GPT-6.3
+
+## Rights and distribution
+
+The manuscript remains a research draft with all rights reserved. The proposed Apache 2.0 license for the original code and blueprint is pending approval. See [the proposed terms](LICENSING.md), [third-party notices](THIRD_PARTY.md) and [PFR license](blueprint/PFR-LICENSE).
+
+## Website builds
+
+Pushes to `main` produce a private review artifact while the repository is private. Pull requests run the build without uploading the site. The [Pages job](.github/workflows/push.yml) is disabled by default. It requires a manual run on public `main` with `publish_pages` selected. The deploy job rechecks repository visibility, the Pages source and the current commit. Changing visibility alone cannot trigger that job.
 
 ## Paper to Lean
 

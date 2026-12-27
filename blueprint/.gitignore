@@ -1,3 +1,4 @@
+# Adapted from teorth/pfr to include the local build outputs.
 *.pdf
 *.paux
 *.aux
