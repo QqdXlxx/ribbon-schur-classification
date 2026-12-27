@@ -2,7 +2,7 @@
 
 [![Build Lean project](https://github.com/QqdXlxx/ribbon-schur-classification/actions/workflows/push.yml/badge.svg)](https://github.com/QqdXlxx/ribbon-schur-classification/actions/workflows/push.yml)
 
-[Paper](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Blueprint](blueprint/src/chapter/main.tex) · [Lean proof](Tom41/Main.lean#L40) · [Statement checks](Check.lean) · [Paper to Lean](#paper-to-lean)
+[Paper](paper/paper.pdf) · [Interactive blueprint](https://qqdxlxx.github.io/ribbon-schur-classification/blueprint/) · [Dependency graph](https://qqdxlxx.github.io/ribbon-schur-classification/blueprint/dep_graph_document.html) · [Lean proof](Tom41/Main.lean#L40) · [Paper to Lean](#paper-to-lean)
 
 **Research draft** · [Review copy 1.0.0-rc.1](CHANGELOG.md) · [Citation](#citation) · [Rights and licensing](LICENSING.md)
 
@@ -14,7 +14,8 @@ $$r_\alpha-r_\beta=s_\nu$$
 
 ## Read the proof
 
-- **Interactive blueprint and Lean documentation.** Open the latest successful [build on main](https://github.com/QqdXlxx/ribbon-schur-classification/actions/workflows/push.yml), download `ribbon-schur-site`, unpack it and run `python3 -m http.server 8000 --bind 127.0.0.1` inside the folder containing `index.html`. Open [the local site](http://127.0.0.1:8000/). Select a node in the dependency graph to see its statement and follow its Lean links.
+- **Interactive blueprint.** Read the [eight chapters](https://qqdxlxx.github.io/ribbon-schur-classification/blueprint/) or download the [PDF](https://qqdxlxx.github.io/ribbon-schur-classification/blueprint.pdf). In the [dependency graph](https://qqdxlxx.github.io/ribbon-schur-classification/blueprint/dep_graph_document.html), select node **41** and hover over **Lean** to open the [formal statement of Conjecture 4.1](https://qqdxlxx.github.io/ribbon-schur-classification/docs/Tom41/Main.html#Tom41.conjecture41).
+- **Project files.** Browse the [manuscript source](paper/paper.tex), [blueprint source](blueprint/src/chapter/main.tex) and [statement checks](Check.lean).
 - **Source on GitHub.** Start with [the definitions](blueprint/src/chapter/problem.tex) or [the final argument](blueprint/src/chapter/classification.tex). The chapter numbers belong to the blueprint. Numbered results in parentheses refer to the paper.
 - **Formal statements.** [`TomNear`](Tom41/Tableaux.lean#L337) compares integer coefficients at every monomial, counting positive semistandard tableaux. [`Legal`](Tom41/Classification.lean#L22) requires two compositions of the same size and length $R$, a partition of that size, and $\alpha\ne(1^R)$. [`Matches`](Tom41/Classification.lean#L39) allows independent reversals and preserves the order of subtraction.
 
@@ -79,7 +80,7 @@ The manuscript remains a research draft with all rights reserved. The proposed A
 
 ## Website builds
 
-Pushes to `main` produce a private review artifact while the repository is private. Pull requests run the build without uploading the site. The [Pages job](.github/workflows/push.yml) is disabled by default. It requires a manual run on public `main` with `publish_pages` selected. The deploy job rechecks repository visibility, the Pages source and the current commit. Changing visibility alone cannot trigger that job.
+Pushes to `main` produce a downloadable copy of the site in [GitHub Actions](https://github.com/QqdXlxx/ribbon-schur-classification/actions/workflows/push.yml). Pull requests run the build without uploading the site. The [Pages job](.github/workflows/push.yml) updates the [project website](https://qqdxlxx.github.io/ribbon-schur-classification/) only on a manual run from public `main` with `publish_pages` selected. It rechecks repository visibility, the Pages source and the current commit before deployment.
 
 ## Paper to Lean
 
