@@ -1,0 +1,128 @@
+\chapter{Words with equal ends}
+
+\section{Locating the two central runs}
+
+Transposition reduces the case of two end letters equal to $1$ to
+the case of two end letters equal to $0$. We use the same comparison
+order $w,f$ as in the preceding chapter. All positions start at one.
+
+\begin{lemma}[The two possible placements]\label{lem:placements}
+\lean{Tom41.Endpoints.reflection_orbits}
+\uses{def:table,def:near}
+\leanok
+Suppose both cut words of a solution begin and end in $0$. Reverse
+each independently if necessary. For $w$ take $(p,q)=(D,C)$ and for
+$f$ take $(p,q)=(C,D)$. Each word has a run of $p$ ones starting at
+$B$. A run of $q$ ones starts at $B+p+1$ or at $A$, with the second
+alternative needed only when $A\ge B+p+2$.
+\end{lemma}
+\begin{proof}
+\uses{lem:six,lem:7-1,lem:coarsening}
+\leanok
+In a coarsening with two nonsingleton parts, the retained cuts
+between these parts form an interval of ones. Its coefficient counts
+the interval together with its reflection. Subtract the counts for
+the extensions at either end and add back the count for the extension
+at both ends. This isolates maximal runs up to reflection. Compare
+with the reference words and place the first run at $B$. The second
+run then has the two indicated possible positions.
+\end{proof}
+
+\begin{proposition}[Proposition 10.1]\label{prop:10-1}
+\lean{Tom41.Align.Scene.simultaneous}
+\uses{lem:placements}
+\leanok
+The reversals can be chosen simultaneously so that
+\[
+ w=P1^D01^C Q,\qquad f=\widetilde P1^C01^D\widetilde Q.
+\]
+Both left blocks have length $B-1$ and both right blocks have length
+$A-1$. Each exterior block begins and ends in $0$.
+\end{proposition}
+\begin{proof}
+\uses{lem:placements,lem:7-3,lem:coarsening}
+\leanok
+A labelled cubic term with parts $x,y,z$ counts the choices of two
+cuts, one read from each end, over the six orders of the parts.
+Use this test at the proposed run boundaries to force the first
+word into the displayed position. If the second run in $f$ is
+displaced, mark the first discrepant boundary. The leading monomial
+of the marked expansion determines the possible initial row lengths.
+Combining these with the end lengths forces the required runs in
+$f'$.
+\end{proof}
+
+\section{Exterior cuts}
+
+Call each $1$ in an exterior block an exterior cut. The two words
+have the same number $r$ of exterior cuts by the equality of row
+counts. Put $e=A-B$.
+
+\begin{lemma}[Lemma 11.1]\label{lem:11-1}
+\lean{Tom41.Align.count_common,Tom41.Align.Common.positions}
+\uses{prop:10-1}
+\leanok
+The two exterior blocks agree on each side if and only if $r\le1$.
+When there is one cut, it is on the right at depth $e$.
+\end{lemma}
+\begin{proof}
+\uses{prop:10-1,lem:7-3,lem:7-1}
+\leanok
+A sole cut on the left preserves the end row of length $A$. A sole
+cut on the right shortens it, so the end lengths locate the cut
+in both words. Conversely, suppose the exteriors agree. Subtract
+the cubic comparison for the reference pair. Only triples using
+a changed central cut and a common exterior cut remain. A term
+containing $h_{A+D}$ rules out any left cut. The terms containing
+$h_{B+C}$ and $h_{B+D}$ then force every right cut to have depth $e$.
+\end{proof}
+
+\begin{lemma}[Replacement for Lemmas 11.2 and 11.3]\label{lem:11-2-3}
+\lean{Tom41.Outer.exterior_equal}
+\uses{prop:10-1}
+\leanok
+In the aligned words the exterior blocks agree on each side.
+\end{lemma}
+\begin{proof}
+\uses{prop:10-1,lem:coarsening}
+\leanok
+Quadratic coefficients force any discrepancy to exchange two bits
+at reflected positions. Put $u=B+C$ and $v=B+D$. The cubic tests
+with parts $i,u,N-i-u$ and, at the exceptional position $v$,
+$v,v,N-2v$ when positive, restrict an extra reflected cut in the
+central region to $i=e$. Applying the reflected tests to possible
+left discrepancies pairs opposite exchanges. Propagating the zero
+at $B-1$ leaves only boundary cases, excluded by the tests at
+$B$ and $B+1$. The same comparison on the long side rules out a
+pair entirely on that side. This argument bypasses the paper's
+zero-run estimates and adjacent-row comparison.
+\end{proof}
+
+\begin{proposition}[Proposition 11.4]\label{prop:11-4}
+\lean{Tom41.Outer.bound}
+\uses{prop:10-1}
+\leanok
+Each aligned word has at most one exterior cut.
+\end{proposition}
+\begin{proof}
+\uses{lem:11-1,lem:11-2-3}
+\leanok
+The cubic comparison gives common exteriors. The implication from
+common exteriors to $r\le1$ now applies.
+\end{proof}
+
+\begin{lemma}[Zero end letters]\label{lem:zero}
+\lean{Tom41.Align.zero_rows}
+\uses{def:table,def:near}
+\leanok
+When both words of a solution begin and end in $0$, the ordered
+pair occurs in Table~1 up to independent reversal.
+\end{lemma}
+\begin{proof}
+\uses{lem:7-1,lem:7-3,prop:10-1,prop:11-4,lem:11-1}
+\leanok
+With no exterior cut we have the reference pair, hence Family~2.
+A cut at right depth $A-B$ requires $A-B\ge2$ and changes the sign
+of the normalized difference. Reversing both words gives Family~4
+with the required order.
+\end{proof}

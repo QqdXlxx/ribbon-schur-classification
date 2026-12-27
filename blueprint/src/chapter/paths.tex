@@ -1,0 +1,144 @@
+\chapter{Shortest paths and the grid}
+
+\section{An ordered change of generators}
+
+Use the oriented words of Lemma 3.3. In the signed expansion, retain the
+order of the parts by writing $S_i$ for a single part of size $i$.
+Let $X_n,Y_n$ denote the signed expansions of the prefixes of length
+$n-1$ of $c,f$, respectively. Write $x_n$ for the commutative image of $X_n$.
+
+\begin{lemma}[Lemma 4.1]\label{lem:4-1}
+  \lean{Tom41.Paths.change_expand, Tom41.Paths.expand_change, Tom41.Paths.change_ordered, Tom41.Paths.newCoeff_lower, Tom41.Paths.newCoeff_leading}\leanok
+  The change between the $S_i$ and $X_i$ is invertible. For each
+  composition $(a_1,\ldots,a_\ell)$ of $N$,
+  \[
+    [X_{a_1}\cdots X_{a_\ell}]Y_N
+      =\prod_{j<\ell}(c_{a_j}-f_{a_1+\cdots+a_j}).
+  \]
+  In the $x_i$ the lowest component of $\Delta$ is still $P_D$,
+  with $x_i$ in place of $h_i$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:coarsening}\leanok
+  Grouping by the last retained cut gives
+  $X_n=S_n-\sum_{0<i<n}c_i X_i S_{n-i}$. Solve successively for $S_n$.
+  At a join after $a_j$, an original cut contributes the negative bit
+  of $f$ at the partial sum, and a join introduced by substitution
+  contributes $c_{a_j}$. The choices are independent. Every correction
+  to a single generator has at least two factors, so the change and its
+  inverse preserve the first nonzero degree.
+\end{proof}
+
+\section{Paths before the first off-grid step}
+
+Call a factor $x_a$ a grid factor when $d\mid a$. Write $m=N/d$,
+$C_i=c_{di}$ and $F_i=f_{di}$. Join $i$ to $i+a$ for $a>0$,
+$0\le i<i+a<m$ and $C_a\ne F_{i+a}$, with weight
+$(C_a-F_{i+a})x_{da}$. Write $T_k$ for the sum of path weights from
+zero to $k$, including the empty path at zero.
+
+Let $q$ be the least common cyclic period of the columns
+$(c_{v+dj})_{0\le j<m}$ for $1\le v<d$. Let $r$ be the shortest
+distance from zero to a vertex $k$ with $q\nmid k$, or $\infty$ if none
+is reachable. For an off-grid index $0<a<N-dk$ put
+$\delta_a(k)=c_{a+dk}-c_a$.
+
+\begin{lemma}[Lemma 4.2]\label{lem:4-2}
+  \lean{Tom41.Paths.path_degree, Tom41.Paths.escape_of_newCoeff, Tom41.Paths.shortest_bound}\leanok
+  The least degree in $T_k$ is the shortest distance to $k$, with
+  infinite degree for the zero polynomial. Each monomial in the
+  $x_i$ expansion of $\Delta$ containing an off-grid factor has at
+  least $r$ grid factors.
+\end{lemma}
+\begin{proof}
+  \uses{lem:3-3,lem:4-1}\leanok
+  A nonzero edge of length $a$ has sign $2C_a-1$. All paths with
+  the same multiset of steps therefore have the same sign.
+  In a contributing word, the first off-grid step cannot be the last
+  since $d\mid N$. After a prefix ending at $k$ its join contributes
+  $-\delta_a(k)$, which vanishes if $q\mid k$. This forces the
+  required path before the step.
+\end{proof}
+
+\begin{lemma}[Lemma 4.3]\label{lem:4-3}
+  \lean{Tom41.Paths.visibility}\leanok
+  If $r$ is finite, some $k$ at distance $r$ and some $1\le v<d$
+  give a nonconstant sequence
+  $(\delta_{v+dj}(k))_{0\le j<m-k}$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:3-3,lem:4-2}\leanok
+  For a single step, compare the displacements $k,m-k$.
+  Constancy for both would force a cyclic period, since three
+  equally spaced bits in arithmetic progression are equal.
+  For longer paths all one-step endpoints are divisible by $q$.
+  A shortest escape ending at $k\le m-q$ leaves a full period of
+  differences with sum zero and at least one nonzero entry.
+  If every escape ended later, reflection of the final edge would
+  force its predecessor to be $m-q$. Earlier reachable displacements
+  preserve the bits away from multiples of $q$. Combining these
+  translations along the last two edges forces the same preservation
+  at $m-q$, precluding the final edge.
+\end{proof}
+
+\section{The last steps}
+
+\begin{lemma}[Labelled final steps, Section 4]\label{lem:final-steps}
+  \lean{Tom41.Paths.two_labelled, Tom41.Paths.three_labelled}\leanok
+  Let $M$ be a grid monomial of degree $r<\infty$ and weight $dk$.
+  Use off-grid indices whose sum is $N-dk$. With
+  $\partial_a=\partial/\partial x_a$, the two-index expression
+  $[M]\partial_a\partial_b\Delta$ vanishes. For three indices,
+  \[
+    [M]\partial_a\partial_b\partial_e\Delta
+     =-([M]T_k)\sum_{\mathrm{cyc}}\delta_a(k)(\gamma_b+\gamma_e).
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{lem:3-3,lem:4-1,lem:4-2}\leanok
+  All the grid steps precede the first off-grid step. With two
+  remaining labels the differences cancel by periodicity.
+  With three, fix the first label $a$ and add the orders of the other
+  two. Their last join factors sum to $\gamma_b+\gamma_e$.
+  Summing over the first label retains the multiplicities of equal parts.
+\end{proof}
+
+\begin{proposition}[Proposition 4.4]\label{prop:4-4}
+  \lean{Tom41.Paths.off_grid_classification}\leanok
+  Each monomial of $P_D$ has at most three off-grid factors, counted
+  with multiplicity. Three occur in some monomial exactly when
+  $D=r+3$ with $r$ finite. If no triple occurs, all factors lie on the grid.
+\end{proposition}
+\begin{proof}
+  \uses{lem:3-3,lem:4-1,lem:4-2,lem:4-3,lem:final-steps}\leanok
+  For finite $r$, take the nonconstant column of Lemma 4.3 and
+  a degree $r$ term of $T_k$. The column residue $v$ has $\gamma_v=0$.
+  Minimality of $d$ gives a residue $u$ with $\gamma_u\ne0$ and
+  $\gamma_u+\gamma_{-u-v}\ne0$. Its column is constant. Reflect the
+  three residues if necessary so their positive representatives sum to $d$.
+  Transfer multiples of $d$ between the $v$ and $u$ parts, keeping the
+  third part fixed. The three-label expression varies and therefore
+  gives a nonzero term of degree $r+3$. Thus $D\le r+3$. A term with
+  $b>0$ off-grid factors requires $r+b\le D$. Weight excludes $b=1$,
+  and the two-label cancellation excludes $b=2$ when $D=r+2$.
+  For infinite $r$, Lemma 4.2 excludes every off-grid term.
+\end{proof}
+
+\begin{lemma}[Lemma 4.5]\label{lem:4-5}
+  \lean{Tom41.Paths.small_off_grid_index, Tom41.Paths.small_index}\leanok
+  Suppose the terms of $P_D$ with three off-grid factors all have
+  the same multiset of nonzero residues modulo $d$. Each such term
+  has an off-grid index below $d$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:final-steps,prop:4-4}\leanok
+  The three positive residues sum to $d$ or $2d$. Negation exchanges
+  these sums, so the opposite triples have zero coefficient. Choose a
+  part with nonzero $\gamma$, whose column is constant. If all three
+  indices were at least $d$, each of the other two could be reflected
+  either to its complement in $N-dk$ or to its least positive opposite
+  residue. Using one complement at a time, then both least residues,
+  gives three admissible triples. Add the first two vanishing equations
+  and subtract the third. Reflection now makes the original coefficient
+  zero. This proof needs only equality of the residue sums.
+\end{proof}

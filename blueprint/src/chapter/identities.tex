@@ -1,0 +1,125 @@
+\chapter{Six identities and the ends of a ribbon}
+
+\section{Two hooks and six differences}
+
+Throughout the next three chapters we use the parameters of Table~1.
+Thus $\nu=(A,B+1,2^C,1^d)$, $d=D-C-1$, and $N=A+B+C+D$.
+Write $H(p,j)=s_{(p,1^j)}$.
+
+\begin{lemma}[Two diagonal cells]\label{lem:two-hooks}
+\lean{Tom41.Giambelli.rank_two}
+\uses{def:table,def:near}
+\leanok
+For this shape the hook determinant is
+\[
+ s_\nu=H(A,D)H(B,C)-H(B,D)H(A,C).
+\]
+\end{lemma}
+\begin{proof}
+\leanok
+Count pairs of hook tableaux of fixed total content. In the first
+product, compare the two arms and then the two legs. Reflect at the
+first failed comparison, interchanging the hooks when the legs are
+reflected. This pairs the failures with the second product, preserving
+content. The surviving pairs assemble uniquely into tableaux of shape
+$\nu$.
+\end{proof}
+
+\begin{lemma}[The six identities of Section 6]\label{lem:six}
+\lean{Tom41.Giambelli.six_families}
+\uses{def:table}
+\leanok
+Each ordered pair in Table~1, including independent reversals, satisfies
+$r_\alpha-r_\beta=s_\nu$.
+\end{lemma}
+\begin{proof}
+\uses{lem:two-hooks,lem:ribbon-product,lem:coarsening}
+\leanok
+Reverse the first hook in each product. The merged terms cancel,
+giving Family~1. Joining a column to two mutually reversed ribbons
+gives Family~3 by the same cancellation. Commuting the factors indexed
+by $(2,A,1)$ and $(2,1)$ turns the difference of their concatenations
+into the reversed difference of their merges. Family~3 evaluates this
+last difference, giving Family~5. The paper obtains Families~2, 4
+and~6 by transposition. Lean checks the signs directly. Reversing
+the second hook makes the concatenations cancel in Family~2.
+Prepending a row of length $A-B$ gives Family~4. Commuting the
+factors $(2,1)$ and $(2,1^{d+2},2,1)$ reduces Family~6 to Family~4.
+\end{proof}
+
+\begin{lemma}[Transposing the equation]\label{lem:transpose-b}
+\lean{Tom41.omegaB}
+\uses{def:near,def:table}
+\leanok
+Transposing both ribbons and conjugating $\nu$ preserves the equation
+in both directions. The new parameters are $(D+1,C+1,B-1,A-1)$.
+\end{lemma}
+\begin{proof}
+\uses{lem:six,lem:coarsening}
+\leanok
+Represent the straight shape by the difference in Family~1. The
+alternating expansion over cuts transports an equality of two ribbon
+differences through reversal and complementation of every cut word.
+The transformed reference pair represents the conjugate shape. Apply
+the same operation again for the converse.
+\end{proof}
+
+\section{Lengths and endpoints}
+
+\begin{lemma}[Lemma 7.1, scalar application]\label{lem:7-1}
+\lean{Tom41.Tableaux.rank_two_row_count}
+\uses{def:near,def:table}
+\leanok
+If $r_\alpha-r_\beta=s_\nu$, the two ribbons have equally many rows.
+\end{lemma}
+\begin{proof}
+\uses{lem:two-hooks,lem:six,lem:coarsening}
+\leanok
+Set every $h_i$ with $i>0$ equal to $3$. Each cut contributes a
+factor $3-1$, so a ribbon with $R$ rows gives $3\cdot 2^{R-1}$.
+The two ribbons in Family~1 have the same number of rows, so the
+difference evaluates to zero. The powers of two determine $R$.
+This direct evaluation suffices in place of the general matrix
+character of Lemma~7.1.
+\end{proof}
+
+\begin{lemma}[Lemma 7.2]\label{lem:7-2}
+\lean{Tom41.Lengths.both}
+\uses{def:table,def:near}
+\leanok
+For a solution, the multisets of row lengths agree, as do the multisets
+of column lengths. The common row count $R$ satisfies
+$R>D+1$ and $N+1-R>A$.
+\end{lemma}
+\begin{proof}
+\uses{lem:7-1,lem:transpose-b,lem:coarsening}
+\leanok
+In the top possible degree $D+1$ of the Jacobi--Trudi determinant,
+lower each index by one. This removes the first column from $\nu$.
+The resulting near-hook Schur function has two distinct leading monomials
+and a nonzero quadratic test. If $R\le D+1$, the two leading
+monomials would exhaust the contributions of the ribbons, contradicting
+the quadratic test. Thus $R>D+1$, so the two ribbon monomials in
+degree $R$ cancel. Transpose to obtain the column statements.
+\end{proof}
+
+\begin{lemma}[Lemma 7.3]\label{lem:7-3}
+\lean{Tom41.Tableaux.TomNear.end_pairs}
+\uses{def:near,def:table}
+\leanok
+In a solution the unordered pair of end row lengths is the same for
+both ribbons. The same holds for the two end columns.
+\end{lemma}
+\begin{proof}
+\uses{lem:7-1,lem:six,lem:coarsening,lem:transpose-b}
+\leanok
+Lean uses a signed count of occurrences of a part of size $k$ in
+coarsenings. For end lengths $u,v$, remove the common sign
+$(-1)^{R-1}$. The count becomes
+\[
+ \delta_{k,N}-\delta_{k,N-u}-\delta_{k,N-v}+\delta_{k,N-u-v}.
+\]
+Its negative entries recover the end lengths. Comparing with Family~1
+shows that these counts agree. Transposition gives the column result.
+The paper instead specializes the prefix identity on the axes.
+\end{proof}

@@ -1,0 +1,81 @@
+\chapter{Partial degrees and descent}
+
+\section{The colours of rows and columns}
+
+Let $D\ge4$ and let $u,v$ be strictly increasing lists of $D$
+nonnegative integers. Put $L_{ij}=u_i+v_j+1$, $H=(h_{L_{ij}})$ and
+$N=\sum_i L_{ii}$. For a divisor $d\ge3$ of $N$, colour row $i$
+by $u_i$ and column $j$ by $-1-v_j$ modulo $d$. An entry lies
+off the grid exactly when its colours differ.
+
+\begin{lemma}[Lemma 5.1, consequence used in Proposition 5.2]\label{lem:5-1}
+  \lean{Tom41.Degree.four_or_more, Tom41.Degree.dominant, Tom41.Degree.degree_step}\leanok
+  Suppose the maximum number of off-grid factors in a monomial of
+  $\det H$ with nonzero coefficient is three. All monomials attaining
+  this maximum have the same multiset of nonzero residues. Some such
+  monomial has all three off-grid indices at least $d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lean proves this consequence directly. For a colour $a$, let $j$
+  count all rows and columns of other colours. Each off-grid pair
+  consumes at least one exception. If $j\le D$, pair the smallest
+  $D-j$ ordinary rows and columns in order, then match the exceptions
+  against ordinary positions in two increasing blocks. The smallest
+  indices force the initial pairs. Strict rearrangement in the two
+  blocks makes the resulting monomial survive.
+
+  If every $j\ge4$, this construction or induction after removing
+  the smallest row and column produces a surviving term with at
+  least four off-grid factors. The induction uses the signed
+  permutation expansion at order four. Hence some $j\le3$, and
+  the assumed maximum forces $j=3$. Each of the three exceptions
+  must meet an ordinary position, fixing its residue contribution.
+  The construction leaves only ordinary partners with a smaller
+  predecessor of their colour. Their parameters are at least $d$.
+\end{proof}
+
+The manuscript proves a general rank formula for arbitrary sets of
+variables in Lemma 5.1. The Lean declarations above cover the stated
+consequence for off-grid factors.
+
+\begin{proposition}[Proposition 5.2]\label{prop:5-2}
+  \lean{Tom41.exclude_triple, Tom41.Witness.grid_of_terms, Tom41.post_period, Tom41.Descent.Grid.commonColor}\leanok
+  For a candidate of order $D\ge4$ with the profile of Lemma 3.3,
+  all rows and columns have the same colour. Thus $d\mid L_{ij}$
+  for every $i,j$.
+\end{proposition}
+\begin{proof}
+  \uses{lem:3-3,prop:4-4,lem:4-5,lem:5-1}\leanok
+  A triple would attain the maximum by Proposition 4.4. The preceding
+  lemma would give fixed residues and a triple of large indices,
+  contradicting Lemma 4.5. Proposition 4.4 now puts every surviving
+  term on the grid. The diagonal and the terms from adjacent column
+  swaps survive, as one sees by successively removing forced extreme
+  indices. Their divisibilities equate each pair of adjacent colours
+  and identify the row and column colours throughout.
+\end{proof}
+
+\section{Sampling the two words}
+
+\begin{proposition}[Proposition 5.3]\label{prop:5-3}
+  \lean{Tom41.Descent.Candidate.compress, Tom41.Descent.Candidate.smaller, Tom41.Sumset.exclude}\leanok
+  No pair of cut words of equal weight is a candidate of order $D\ge3$.
+\end{proposition}
+\begin{proof}
+  \uses{lem:coarsening,lem:3-1,lem:3-3,prop:5-2}\leanok
+  Take a candidate of least weight $N$. Its order is at least four.
+  Choose the orientation and divisor supplied by Lemma 3.3. If $t$
+  is the common colour, write
+  \[
+    u_i=dU_i+t,\qquad v_j=dV_j+d-1-t,\qquad
+    L_{ij}=d(U_i+V_j+1).
+  \]
+  Read the bits of both words at multiples of $d$. Each retained
+  subset of cuts in the sampled words corresponds to a subset of grid
+  cuts in the original words. Dividing the part sizes by $d$ preserves
+  their order, signs and labelling multiplicities. Thus all lower
+  degrees still vanish, and the leading determinant scales to the
+  strictly increasing lists $U,V$. A nonzero coefficient survives.
+  This produces a candidate of weight $N/d<N$.
+\end{proof}

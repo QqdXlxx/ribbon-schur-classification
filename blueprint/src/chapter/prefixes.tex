@@ -1,0 +1,128 @@
+\chapter{Words with distinct ends}
+
+\section{A comparison at both ends}
+
+For a word $z$ write $z'$ for its reversal and
+$\chi_z=(-1)^{|z|_1}r_z$. Use the reference words
+\[
+ w^0=0^{B-1}1^D01^C0^{A-1},\qquad
+ f^0=0^{B-1}1^C01^D0^{A-1}.
+\]
+In this chapter and the next, order the two words of a solution as
+$w,f$ so that $\chi_w-\chi_f=\chi_{w^0}-\chi_{f^0}$.
+This fixes a sign convention for comparison. The ordered pair
+$(\alpha,\beta)$ in the conclusion always has positive term $r_\alpha$.
+
+\begin{lemma}[Prefix products, Section 7.2]\label{lem:prefix-products}
+\lean{Tom41.Prefix.prefix_identity}
+\uses{def:table}
+\leanok
+Let $P_z(x,y)$ sum $x^{|u|_0}y^{|u|_1}$ over the prefixes $u$ of
+$z$, including the empty prefix. Put $a=A-B$, $b=D-C$,
+$I=B+C+D-|w|_1$, $J=|w|_1-D$ and
+$[m]_x=1+x+\cdots+x^{m-1}$. For nonnegative integers $x,y$,
+\[
+ P_wP_{w'}-P_fP_{f'}
+ =(y-x)x^{B-1}y^C[a]_x[b]_y
+ (1-x^{a+2I}y^{b+2J}).
+\]
+\end{lemma}
+\begin{proof}
+\uses{lem:7-2,lem:six,lem:coarsening}
+\leanok
+A prefix and a suffix of combined length less than the word length
+leave one nonempty interval. Counting complements of such intervals
+gives the low degrees of the product. Reflection gives the high
+degrees, and the middle terms cancel. Evaluate the difference for
+the two reference words by interchanging $1^b$ and $0$. Summing
+the two geometric progressions gives the formula. This counts one
+interval directly, dispensing with the polynomial for arbitrary
+subsets.
+\end{proof}
+
+\begin{lemma}[Orientation]\label{lem:mixed-orient}
+\lean{Tom41.Depth.mixed_or_transpose}
+\uses{def:near,def:table}
+\leanok
+Suppose both words of a solution begin with $1$ and end with $0$.
+Put $K=B+C$. After transposition if needed, the comparison order
+satisfies $w_K=1$, $f_K=0$, $w'_K=f'_K$. At each smaller depth
+the two sums $w_i+w'_i$ and $f_i+f'_i$ agree.
+\end{lemma}
+\begin{proof}
+\uses{lem:7-3,lem:transpose-b,lem:six,lem:coarsening}
+\leanok
+The quadratic coefficient indexed by $i,N-i$ detects the sum of
+the two bits. The reference pair gives difference zero before $K$
+and one at $K$, so exactly one side changes at $K$. Reversing
+and complementing exchanges sides while preserving $K$ under
+the parameter change. The end lengths fix the two initial runs
+read from opposite ends.
+\end{proof}
+
+\begin{lemma}[Lemma 8.1]\label{lem:8-1}
+\lean{Tom41.Mixed.first_prefixes}
+\uses{lem:mixed-orient}
+\leanok
+In this orientation let $k$ be the first depth where either bit
+differs. If $k=K$, the common left prefix of length $k-1$ is
+$1^C0^{B-1}$. The only other possibility is $k=K-1$, with $B\ge3$.
+Then the common prefixes of length $k-1$ read from the left and
+from the right are $1^C0^{B-2}$ and $0^{B-2}1^C$, respectively.
+\end{lemma}
+\begin{proof}
+\uses{lem:mixed-orient,lem:coarsening}
+\leanok
+Count coarsenings with two parts larger than one. Comparing the
+resulting intervals of cuts from both ends excludes an exchange
+before $K-1$. To reconstruct the prefixes, Lean splits a small
+index into two labelled parts in a cubic coefficient. As the split
+moves, the test reads complementary bits of the common prefix.
+The reference pair fixes those bits, and the same calculation on
+the other side gives the right prefix in the earlier case.
+\end{proof}
+
+\section{The two possible depths}
+
+\begin{lemma}[Necessity in the oriented case]\label{lem:mixed}
+\lean{Tom41.mixed_rows}
+\uses{def:table,lem:mixed-orient}
+\leanok
+For a solution in the preceding orientation the ordered pair occurs
+in Table~1 up to independent reversal.
+\end{lemma}
+\begin{proof}
+\uses{lem:8-1,lem:prefix-products,lem:7-2}
+\leanok
+At $k=K$, remove the common prefix and longest common suffix.
+The remaining blocks have equal letter counts. The longest zero run
+and the first two horizontal coefficients of the prefix identity
+pin down the blocks. A signed interval count resolves the single-zero
+exchange. This gives $D=C+1$ and Family~3.
+
+At $k=K-1$ the prefixes from both ends leave two successive changed
+bits on the left. Comparing the boundary coefficients and the
+zero-run multisets forces $B=3$, $C=1$, $D=2$. Reading the words
+back gives Family~5. Lean uses the values on the axes and the
+first-order terms of the identity in these comparisons.
+\end{proof}
+
+\begin{proposition}[Proposition 9.1]\label{prop:9-1}
+\lean{Tom41.distinct_ends_table}
+\uses{def:table,def:near}
+\leanok
+For compositions of $N$ whose cut words each have distinct end
+letters, the equation holds precisely for Family~3 with $d=0$,
+Family~4 with $A=B+1$, or Families~5 and~6, up to independent reversal.
+\end{proposition}
+\begin{proof}
+\uses{thm:B}
+\leanok
+In the paper one undoes the orientation in the preceding lemma.
+Lean proves the oriented necessity first, uses it in Theorem~B,
+and then derives this equivalence from the completed table.
+Families~1 and~2 have equal ends. Family~3 has distinct ends only
+when its trailing string of ones is empty, and Family~4 only when
+its first row has length one. The two exceptional families already
+have distinct ends.
+\end{proof}

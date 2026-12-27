@@ -1,0 +1,98 @@
+\chapter{The classification problem}
+
+Which ordered pairs of ribbons have a difference equal to a single Schur
+function? Foster Tom gave two lists of solutions and conjectured that six
+further families complete the classification. The last chapter derives
+his Conjecture 4.1 from Theorems A and B of the manuscript and the two
+earlier lists.
+
+The numbers in parentheses refer to the manuscript unless Tom is named.
+The proof sketches follow the formal argument. Where Lean proves a
+special case or takes a different route, the heading or the text identifies
+the change.
+
+\section{Ribbons and coefficients}
+
+\begin{definition}[Ribbons and straight shapes]\label{def:ribbon}
+\lean{Tom41.Composition, Tom41.Partition, Tom41.Tableaux.offset}\leanok
+A composition $\alpha$ lists positive row lengths from top to bottom.
+In its ribbon the first cell of each row except the last lies above
+the last cell of the next row. A partition $\nu$ is a weakly decreasing
+composition. Its straight diagram has left-aligned rows.
+We write $|\alpha|$ for the sum of the parts and $\ell(\alpha)$ for
+their number. Missing parts of a partition are zero.
+\end{definition}
+
+\begin{definition}[The signed identity]\label{def:near}
+\uses{def:ribbon}
+\lean{Tom41.Tableaux.SSYT, Tom41.Tableaux.tomCoeff, Tom41.Tableaux.TomNear}\leanok
+A semistandard tableau has positive entries, weakly increasing along rows
+and strictly increasing down columns. Each tableau contributes the
+product of $x_i$ over its entries $i$, counted with multiplicity.
+Write $r_\alpha$ for the sum over tableaux of the ribbon $\alpha$
+and $s_\nu$ for the sum for the straight diagram $\nu$. We ask when
+\[
+                   r_\alpha-r_\beta=s_\nu
+\]
+holds coefficient by coefficient over the integers. A finite word $w$
+in nonnegative integers represents the monomial $\prod_{j\in w}x_{j+1}$.
+All words are tested, with no fixed alphabet bound.
+\end{definition}
+
+\begin{lemma}[Changing the coefficient model]\label{lem:coeff}
+\uses{def:near}
+\lean{Tom41.Tableaux.tom_eq_coeff, Tom41.Tableaux.near_iff}\leanok
+The signed identity is equivalent to saying that for each word the number
+of enumerated fillings of $\alpha$ equals the sum of those of $\beta$
+and $\nu$.
+\end{lemma}
+\begin{proof}\leanok
+Subtract one from each entry of a positive tableau. This gives an
+enumerated filling with the prescribed content. Adding one recovers the
+tableau. The two maps preserve the comparisons along rows and columns.
+The coefficient equality now follows by counting and moving the
+subtracted term to the right.
+\end{proof}
+
+\begin{definition}[Tom's hypotheses and reversal convention]\label{def:legal}
+\uses{def:ribbon}
+\lean{Tom41.Legal, Tom41.Matches}\leanok
+In Tom's classification, $\alpha$ and $\beta$ are compositions of the
+same size $N$ with the same number $R$ of parts, $\nu$ is a partition
+of $N$, and $\alpha\ne(1^R)$. Each listed pair represents all pairs
+obtained by reversing either or both compositions independently.
+The order of subtraction stays fixed.
+\end{definition}
+
+\section{The remaining shapes}
+
+\begin{definition}[Table 1 of the manuscript]\label{def:table}
+\uses{def:ribbon}
+\lean{Tom41.BShape, Tom41.BParams, Tom41.BRows}\leanok
+Let $A>B\ge2$, $D>C\ge1$, $d=D-C-1$, and
+$\nu=(A,B+1,2^C,1^d)$. Here and below a superscript denotes repetition.
+Write the two entries of each row as an ordered pair of compositions,
+allowing independent reversals. The first four rows are
+\begin{align*}
+ &(1^D,A,B,1^C) &&(1^D,B,A,1^C)\\
+ &(B,1^{C-1},2,1^{D-1},A) &&(B,1^{D-1},2,1^{C-1},A)\\
+ &(1^C,A,B,1^{C-1},2,1^d) &&(1^C,B,A,1^{C-1},2,1^d)\\
+ &(A-B,B,1^{C-1},2,1^{D-1},B) &&(A-B,B,1^{D-1},2,1^{C-1},B).
+\end{align*}
+For $B=3$, $C=1$, $D=2$, include the pair
+$(2,A,1,2,1)$ and $(2,1,2,A,1)$.
+For $A=3$, $B=C=2$, include the pair
+$(2,3,1^{d+2},2,1)$ and $(2,1^{d+2},2,3,1)$.
+\end{definition}
+
+\begin{lemma}[Tom's parameters]\label{lem:parameters}
+\uses{def:table}
+\lean{Tom41.tomRows_iff_bRows, Tom41.casesB_iff_english}\leanok
+The six rows in Table 1 describe precisely the six additional families
+of Tom's Conjecture 4.1.
+\end{lemma}
+\begin{proof}\leanok
+Put $(a,b,c,d)=(A,B+1,C,D-C-1)$. The inverse is given by
+$(A,B,C,D)=(a,b-1,c,c+d+1)$. Substitution gives the same ordered
+pairs, including the restrictions on the two exceptional rows.
+\end{proof}

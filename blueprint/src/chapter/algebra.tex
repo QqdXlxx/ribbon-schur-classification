@@ -1,0 +1,162 @@
+\chapter{Coarsenings and the lowest degree}
+
+\section{From tableaux to cuts}
+
+The cut word $w$ of a composition of $N$ has a one at each proper partial
+sum and a zero at every other position in $\{1,\ldots,N-1\}$. Write
+$C(w)$ for its set of cuts. For $J\subseteq C(w)$ let $\alpha(J)$ be the
+composition with cut set $J$, and put $h_{\alpha}=\prod_i h_{\alpha_i}$,
+where $h_n$ is the complete homogeneous symmetric function of degree $n$.
+
+\begin{lemma}[Ribbon product, Section 2]\label{lem:ribbon-product}
+  \uses{def:ribbon}
+  \lean{Tom41.Tableaux.tom_ribbon_product}\leanok
+  For nonempty compositions $P,Q$,
+  \[
+    r_P r_Q = r_{P\cdot Q}+r_{P\odot Q},
+  \]
+  where the first join concatenates the two lists and the second adds
+  the two parts at the join.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pair the two tableaux and test the strict column inequality at the join.
+  Pairs passing the test fill the concatenated ribbon. In every other pair
+  the lower row followed by the upper row is weakly increasing. Joining
+  them gives the merged ribbon, and splitting at the prescribed length
+  recovers the pair.
+\end{proof}
+
+\begin{lemma}[Signed expansion and reversal, Section 2]\label{lem:coarsening}
+  \lean{Tom41.Tableaux.chi_coarsening, Tom41.Tableaux.tomCoeff_reverse}\leanok
+  Writing $r_w$ for the ribbon indexed by $w$, we have
+  \[
+    \chi_w=(-1)^{|C(w)|} r_w
+       = \sum_{J\subseteq C(w)}(-1)^{|J|} h_{\alpha(J)} .
+  \]
+  Reversing the parts of a composition leaves its ribbon Schur function unchanged.
+\end{lemma}
+\begin{proof}
+  \uses{lem:ribbon-product}\leanok
+  Multiply the single rows. Each choice of joins retains one subset of
+  the cuts. Inversion on subsets gives the displayed signs. Reversal
+  reverses the factors of each product. Lean also proves reversal directly
+  by exchanging the two blocks in the ribbon product and inducting on
+  the number of rows.
+\end{proof}
+
+\section{The determinant and its cubic terms}
+
+Give every $h_n$ for $n>0$ ordinary degree one and weight $n$.
+For words $c,f$ of weight $N$ put $\Delta=\chi_f-\chi_c$.
+Call the pair a candidate of order $D\ge 3$ if the lowest nonzero
+homogeneous part of $\Delta$ is
+\[
+  P_D=\sigma\det(h_{L_{ij}})_{1\le i,j\le D},
+  \qquad L_{ij}=u_i+v_j+1,\qquad \sigma\in\{1,-1\},
+\]
+for two strictly increasing lists of nonnegative integers $u,v$ with
+$\sum_i L_{ii}=N$. In Lean the coefficient tests count all labellings
+of equal parts on both sides.
+
+\begin{lemma}[Initial determinant, Section 3]\label{lem:initial}
+  \uses{def:near}
+  \lean{Tom41.Jacobi.represents, Tom41.initialSchur, Tom41.Leading.to_candidate}\leanok
+  If $r_\alpha-r_\beta=s_\nu$ and $\nu_3\ge 3$, the words of
+  $\beta,\alpha$, in this order, form a candidate.
+\end{lemma}
+\begin{proof}
+  \uses{lem:coarsening}\leanok
+  The paper takes linear terms of hooks in Giambelli's formula.
+  Lean derives Jacobi--Trudi from tableaux by cancelling intersecting
+  paths in pairs. In the lowest degree the positions admitting constant
+  factors are forced. Deleting them leaves the determinant indexed by
+  the Frobenius arms and legs. Strict increase makes its diagonal
+  monomial unique. The straight shape contributes no linear term, so
+  comparison at $h_N$ forces the two cut counts to have the same parity.
+  The signed difference then agrees with $s_\nu$ up to sign.
+\end{proof}
+
+\begin{lemma}[Labelled cubic coefficients, Section 3]\label{lem:cubic}
+  \lean{Tom41.Cut.EqualQuadratic.odd, Tom41.Cut.EqualQuadratic.disjoint, Tom41.Cut.EqualQuadratic.triple_factorization}\leanok
+  Suppose the quadratic part of $\Delta$ vanishes. Set $c_0=f_0=0$
+  and take subscripts modulo $N$. The functions
+  $A_i=c_i-f_i$ and $B_i=c_i-f_{-i}$ are odd with disjoint supports.
+  For positive integers $x_1,x_2,x_3$ with sum $N$, let $m_t$ be the
+  multiplicity of $t$ among the three parts. Then
+  \[
+    \left(\prod_t m_t!\right)[h_{x_1}h_{x_2}h_{x_3}]\Delta
+      =\left(\sum_i A_{x_i}\right)\left(\sum_i B_{x_i}\right).
+  \]
+\end{lemma}
+\begin{proof}
+  \uses{lem:coarsening}\leanok
+  The quadratic counts give $c_i+c_{-i}=f_i+f_{-i}$. The opposite
+  bits therefore stay fixed or are exchanged. For three labelled
+  parts choose the first and last labels. Pairing the orders $(i,j)$
+  and $(j,i)$ gives the two cross terms of the product. Its diagonal
+  terms vanish by disjointness.
+\end{proof}
+
+\begin{lemma}[Lemma 3.1]\label{lem:3-1}
+  \lean{Tom41.Cut.RankThree.exclude, Tom41.Descent.Candidate.rank_four}\leanok
+  No candidate has order three.
+\end{lemma}
+\begin{proof}
+  \uses{lem:cubic}\leanok
+  Colour a cell by the nonzero signed value of $A$ or $B$ at its
+  index, leaving it blank if both vanish. Two permutations of opposite
+  signs differ on a rectangle whose largest index belongs to only one
+  diagonal. Hence their monomials differ. Lean checks that no assignment
+  of the five cell states gives the required six signed coefficients,
+  including multiplicities. The finite check concerns the signs alone
+  and places no bound on $N$.
+\end{proof}
+
+\section{A period outside the exceptional positions}
+
+\begin{lemma}[Lemma 3.2]\label{lem:3-2}
+  \lean{Tom41.Sumset.Mixed.split}\leanok
+  Let $P,Q$ be nonempty subsets of a finite abelian group. Suppose
+  $P,-P,Q,-Q$ are pairwise disjoint, avoid zero, and satisfy
+  \[
+    \epsilon P+\eta Q\subseteq \epsilon P\cup\eta Q
+    \qquad(\epsilon,\eta\in\{1,-1\}).
+  \]
+  Some subgroup contains one of $P,Q$ and misses an element of the other.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sets $\{q\in Q:p+q\in P\}$ are nested as $p$ varies.
+  A crossing would make a sum of two elements of $P$ and two of $Q$
+  belong to both $P+P$ and $Q+Q$, while the mixed inclusions force it
+  into $P\cup Q$. The smallest set therefore gives, after interchanging
+  the roles if necessary, a member of $Q$ stabilizing $P$.
+  Remove the stabilizer from $Q$. If nothing remains, that stabilizer
+  separates the sets. Otherwise each remaining element brings its
+  entire stabilizer coset with it. Induction on the total size now
+  separates the reduced sets, and the cosets recover the deleted elements
+  whenever the subgroup contains the reduced $Q$.
+\end{proof}
+
+\begin{lemma}[Lemma 3.3]\label{lem:3-3}
+  \lean{Tom41.Sumset.period_structure}\leanok
+  For a candidate of order $D\ge4$, reverse $f$ if necessary.
+  There are $d\mid p\mid N$ with $d\ge3$ and $N/p\ge3$, and a
+  nonzero odd function $\gamma$ of least period $d$, such that
+  \[
+      c_i=f_i,\qquad c_i-c_{N-i}=\gamma_i\qquad(p\nmid i).
+  \]
+  Here $p$ is the greatest common divisor of $N$ and the support of $A$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:coarsening,lem:cubic,lem:3-2}\leanok
+  Neither support is empty, since equality up to reversal would give
+  $\Delta=0$. Vanishing cubics imply that for $A_x B_y\ne0$ either
+  $A_{x+y}=A_x$ or $B_{x+y}=B_y$. Apply the separation lemma to the
+  positive level sets. Reversal exchanges the two functions, so we can
+  arrange that $B$ is nonzero somewhere outside the subgroup generated
+  by the support of $A$. There translation by this subgroup preserves
+  $B$. Extend $(0,B_1,\ldots,B_{p-1})$ periodically and take its least
+  period. Oddness and nonvanishing give the two lower bounds.
+\end{proof}

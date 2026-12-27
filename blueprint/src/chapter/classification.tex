@@ -1,0 +1,125 @@
+\chapter{Tom's Conjecture 4.1}
+
+\section{The two theorems of the manuscript}
+
+\begin{theorem}[Theorem A]\label{thm:A}
+\uses{def:near}\lean{Tom41.theoremA}\leanok
+Let $\alpha,\beta$ be compositions and $\nu$ a partition. If
+$r_\alpha-r_\beta=s_\nu$, then $\nu_3\le2$.
+\end{theorem}
+\begin{proof}\uses{lem:coeff,lem:initial,prop:5-3}\leanok
+If $\nu_3\ge3$, the Durfee square has side at least three.
+Comparison of the first nonzero homogeneous parts in the complete
+symmetric functions then produces a candidate of that order.
+Proposition 5.3 excludes every such candidate.
+\end{proof}
+
+\begin{theorem}[Theorem B]\label{thm:B}
+\uses{def:near,def:table}\lean{Tom41.theoremB}\leanok
+Let $\nu=(A,B+1,2^C,1^{D-C-1})$ with $A>B\ge2$ and $D>C\ge1$.
+For compositions $\alpha,\beta$ of $|\nu|$, the signed identity holds
+if and only if the ordered pair occurs in Table 1 up to independent
+reversal, subject to the conditions of the row.
+\end{theorem}
+\begin{proof}
+\uses{lem:coeff,lem:six,lem:transpose-b,lem:7-1,lem:7-3,lem:mixed-orient,lem:mixed,lem:zero}\leanok
+The six identities prove sufficiency. Conversely, the equation forces
+the two row counts to agree. The end lengths put the cut words into
+three cases. For distinct end letters, orient both words and apply
+the prefix comparison. For two zero ends, align the central runs and
+use the exterior cuts. For two one ends, transpose, apply the zero
+case and transpose the resulting rows back.
+\end{proof}
+
+\section{The two earlier lists}
+
+We now impose Tom's standing hypotheses. In the next two results
+equation numbers refer to Foster Tom, \emph{Classifying the near-equality
+of ribbon Schur functions}, European Journal of Combinatorics 90 (2020),
+103197.
+
+\begin{theorem}[Tom's Theorem 3.1]\label{thm:31}
+\uses{def:legal,def:near}\lean{Tom41.Cases31, Tom41.tom31}\leanok
+If $\nu_3\le1$, then the signed identity holds precisely for the pairs
+in (3.1)--(3.5), with $\nu=(a,b,1^d)$ and $a\ge b\ge2$.
+\end{theorem}
+\begin{proof}\uses{lem:coeff,lem:coarsening}\leanok
+Separate the cases according as the two row multisets agree or differ.
+In the first case the endpoint restrictions reduce the possibilities
+to the two possible orders of the relevant lengths. In the second case
+one compares the coarsenings with the largest numbers of parts.
+The five resulting rows give the identity by the ribbon expansion.
+\end{proof}
+
+\begin{lemma}[The boundary of Tom's Corollary 3.2]\label{lem:boundary}
+\uses{def:legal,def:near}
+\lean{Tom41.Tableaux.boundary_witness, Tom41.BoundaryCases32.cases31, Tom41.tomCases_iff_extended}\leanok
+At $c=1$ the last three transposed rows are already covered by
+(3.1)--(3.2) up to reversal. Restricting the printed formulas
+(3.8)--(3.10) to nonnegative repetitions alone would miss
+$r_{(2,2)}-r_{(1,3)}=s_{(2,2)}$ in the second list.
+\end{lemma}
+\begin{proof}\leanok
+Each of the last three formulas for $\beta$ contains $1^{c-2}$.
+For $c=1$ the first two boundary pairs specialize (3.1) at $b=2$,
+with a possible reversal. The third specializes (3.2) with both
+ribbons reversed. For the example, the single-row corrections in
+the two ribbon expansions cancel, leaving $h_2^2-h_1h_3=s_{(2,2)}$.
+Neither of the first two printed rows of the second list gives this pair.
+\end{proof}
+
+\begin{theorem}[Tom's Corollary 3.2 with its boundary]\label{thm:32}
+\uses{def:legal,def:near}\lean{Tom41.Cases32Extended, Tom41.tom32_extended}\leanok
+If $\nu_2\le2$, the signed identity holds precisely for the transposes
+of the first list. These have $\nu=(a,2^c,1^d)$ with $a\ge2$ and $c\ge1$.
+Use (3.6)--(3.7) for all $c$, (3.8)--(3.10) for $c\ge2$, and the
+three boundary pairs for $c=1$.
+\end{theorem}
+\begin{proof}\uses{thm:31,lem:boundary,lem:coeff}\leanok
+Transpose the two ribbons and the straight shape together.
+Conjugation takes the condition on the second part to the condition
+on the third part in Theorem 3.1. Transpose each solution back by
+reversing and complementing its cut word. Evaluate the words with
+$c=1$ separately before converting them to row lengths.
+\end{proof}
+
+\section{Exhaustion and the converse}
+
+\begin{theorem}[Tom's Conjecture 4.1]\label{thm:41}
+\uses{def:near,def:legal,def:table}
+\lean{Tom41.TomCases, Tom41.Target, Tom41.conjecture41}\leanok
+Under Tom's hypotheses, every solution occurs in the union of his
+two printed lists and his six additional families.
+\end{theorem}
+\begin{proof}\uses{thm:31,thm:32,lem:boundary,thm:A,thm:B,lem:parameters}\leanok
+The earlier lists cover $\nu_3\le1$ or $\nu_2\le2$. The boundary
+lemma shows that the union is unchanged. In all remaining cases
+Theorem A forces $\nu_3=2$ and $\nu_2\ge3$. Count the twos and
+ones in the tail to obtain $C$ and $d$, and set $D=C+d+1$.
+Theorem B and the parameter conversion give the last six families.
+\end{proof}
+
+\begin{corollary}[The equivalence]\label{cor:iff}
+\uses{def:near,def:legal}
+\lean{Tom41.all_cases_sufficient, Tom41.classification}\leanok
+Under Tom's hypotheses the signed identity holds if and only if the
+ordered pair and the partition occur in the union of the three lists.
+The lists need not be disjoint.
+\end{corollary}
+\begin{proof}\uses{thm:41,thm:31,thm:32,lem:six,lem:parameters}\leanok
+The conjecture gives necessity. Apply the corresponding identity
+in each of the three lists for sufficiency.
+\end{proof}
+
+\begin{corollary}[Strict increase down entire columns]\label{cor:columns}
+\uses{def:legal,def:near}
+\lean{Tom41.Tableaux.Columns.near_iff, Tom41.classification_all_columns}\leanok
+The equivalence still holds when the definition of a tableau compares
+every two cells of each column.
+\end{corollary}
+\begin{proof}\uses{cor:iff}\leanok
+Each column in either diagram occupies consecutive rows. Chaining
+adjacent strict inequalities gives every required comparison. Conversely,
+the full condition includes all adjacent comparisons, so the two
+coefficient counts agree for each word.
+\end{proof}
